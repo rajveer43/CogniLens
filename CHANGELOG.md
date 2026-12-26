@@ -2,7 +2,7 @@
 
 This project follows [semantic versioning](https://semver.org).
 
-## 0.1.0 (unreleased)
+## 0.1.0
 
 - Architecture discovery and a common adapter for Hugging Face decoder models; optional Unsloth backend.
 - Six lenses: Logit, J, J++, R, Template and Oracle.

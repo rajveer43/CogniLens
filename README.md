@@ -17,7 +17,7 @@ It reads what a language model represents at each layer, tests whether those rep
 compares the methods on the same data with controls and statistics.
 
 > CogniLens measures computation. Nothing it reports shows that a model is conscious or has feelings.
-> See [scientific limitations](docs/scientific_limitations.md).
+> See [scientific limitations](https://github.com/rajveer43/CogniLens/blob/main/docs/scientific_limitations.md).
 
 ## Why
 
@@ -29,7 +29,7 @@ runs them side by side and separates what can be *read out* from what the model 
 ## Install
 
 ```bash
-pip install git+https://github.com/rajveer43/CogniLens
+pip install cognilens
 pip install -e ".[dev]"          # from a clone
 ```
 
@@ -60,7 +60,7 @@ A lens that has not been fitted raises `NotFittedError`. It never returns placeh
 | `template` | phrases from a fixed vocabulary | contexts per phrase | published formula; bundled vocabulary is only a small example |
 | `oracle` | free-form phrases | text, two fine-tuned model copies | no official code used; `lightweight` mode is an approximation |
 
-The maths, assumptions and costs are in [docs/lens_methods.md](docs/lens_methods.md).
+The maths, assumptions and costs are in [docs/lens_methods.md](https://github.com/rajveer43/CogniLens/blob/main/docs/lens_methods.md).
 
 ## Causal ablation
 
@@ -87,17 +87,17 @@ results.generate_report().export("report.html")
 ```
 
 From the command line: `cognilens lens fit`, then `cognilens experiment run configs/experiment.yaml`. See
-[comparative studies](docs/comparative_studies.md).
+[comparative studies](https://github.com/rajveer43/CogniLens/blob/main/docs/comparative_studies.md).
 
 ## CogniBench
 
 A synthetic benchmark of six task families plus automatic-processing controls, with separate wordings for each split.
-See [benchmarks](docs/benchmarks.md).
+See [benchmarks](https://github.com/rajveer43/CogniLens/blob/main/docs/benchmarks.md).
 
 ## Models and hardware
 
 Tests cover tiny versions of Qwen3, Llama, Mistral, Gemma 2, Gemma 3, Phi, Phi-3, GPT-NeoX and GPT-2. Other decoder-only
-Hugging Face models are discovered by structure and checked by `model.verify()`. See [model support](docs/model_support.md).
+Hugging Face models are discovered by structure and checked by `model.verify()`. See [model support](https://github.com/rajveer43/CogniLens/blob/main/docs/model_support.md).
 
 It runs on CUDA, Apple Silicon and CPU. The Logit Lens costs one forward pass. An exact Jacobian fit costs
 `hidden_size / rows_per_pass` backward passes per document. The Oracle Lens holds two extra fp32 copies of the model.
@@ -115,7 +115,7 @@ layers.
 
 ## Cite
 
-Cite CogniLens with [CITATION.cff](CITATION.cff), and the methods you use:
+Cite CogniLens with [CITATION.cff](https://github.com/rajveer43/CogniLens/blob/main/CITATION.cff), and the methods you use:
 
 - J, Template and Oracle lenses: Gurnee et al., *Verbalizable Representations Form a Global Workspace in Language
   Models*, 2026.
@@ -124,4 +124,4 @@ Cite CogniLens with [CITATION.cff](CITATION.cff), and the methods you use:
 
 ## Contribute
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under Apache-2.0; see [NOTICE](NOTICE) for the work it builds on.
+See [CONTRIBUTING.md](https://github.com/rajveer43/CogniLens/blob/main/CONTRIBUTING.md). Licensed under Apache-2.0; see [NOTICE](https://github.com/rajveer43/CogniLens/blob/main/NOTICE) for the work it builds on.
