@@ -7,3 +7,7 @@ build/
 .ruff_cache/
 results/
 .DS_Store
+site/
+website/public/
+website/resources/
+.hugo_build.lock

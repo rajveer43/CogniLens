@@ -1,0 +1,57 @@
+{{ define "main" }}
+<section class="hero">
+<div>
+<h1>{{ partial "image.html" (dict "light" "logo-light.png" "dark" "logo-dark.png" "alt" (printf "CogniLens. %s" site.Params.tagline) "w" 1200 "h" 321) }}</h1>
+<p class="lead">Read what a language model represents at each layer, through six different lenses. Then test whether the model actually uses it.</p>
+<div class="copy"><code id="install">{{ site.Params.install }}</code><button type="button" data-copy="install">Copy</button></div>
+<p class="links"><a class="button" href="{{ site.Params.docs }}quickstart/">Get started</a> <a href="{{ site.Params.repo }}">View the source</a></p>
+</div>
+{{ with hugo.Data.readout }}
+<figure class="readout">
+<p class="prompt"><span>Prompt</span>{{ .prompt }} <i aria-hidden="true"></i></p>
+{{ range .rows }}<div class="row{{ if and (eq .lens "j") (eq (int .layer) 24) }} lit{{ end }}">
+<p>Layer {{ .layer }}, {{ if eq .lens "j" }}J-Lens{{ else }}Logit Lens{{ end }}</p>
+<ol>{{ range .tokens }}{{ $t := strings.TrimSpace . }}<li>{{ if or (eq $t "") (eq . "\u00a0") }}<em>space</em>{{ else }}{{ $t }}{{ end }}</li>{{ end }}</ol></div>
+{{ end }}
+<figcaption>Real output for one prompt: the top five tokens at its last word, from {{ .model }}. The J-Lens was fitted on only two short documents, and at layer 18 it shows.</figcaption>
+</figure>{{ end }}
+</section>
+
+<section>
+<h2>Six lenses, one activation</h2>
+<p class="intro">Every method makes its own assumptions, and they can disagree. CogniLens runs them on the same data behind one interface.</p>
+<dl class="lenses">{{ range hugo.Data.lenses }}<div><dt>{{ .name }}</dt><dd>{{ .reads }}</dd></div>{{ end }}</dl>
+<p><a href="{{ "lenses/" | relURL }}">Compare what each lens needs and how it was checked</a></p>
+</section>
+
+<section class="split">
+<div>
+<h2>Reading is not enough</h2>
+<p>A lens can find a concept that the model never uses. So CogniLens lets you follow a reading with a test.</p>
+<ol class="steps">
+<li><b>Fit</b> each lens on your own text.</li>
+<li><b>Read</b> any layer and position.</li>
+<li><b>Intervene</b> by removing, swapping or restoring a concept.</li>
+<li><b>Compare</b> the damage with a random change of the same size.</li>
+</ol>
+</div>
+<div>{{ $code := `from cognilens import CogniBench, CogniModel
+from cognilens import ComparativeExperiment, LensSuite
+
+model = CogniModel.from_pretrained(
+    "HuggingFaceTB/SmolLM2-135M", torch_dtype="float32")
+
+experiment = ComparativeExperiment(
+    model, LensSuite(model, ["logit"]),
+    CogniBench.create(seed=42), ["ablation"])
+
+results = experiment.run(layers=[24], limit_per_task=5)
+results.generate_report().export("report.html")` }}{{ transform.Highlight $code "python" }}</div>
+</section>
+
+<section>
+<h2>Before you rely on it</h2>
+<p class="intro">CogniLens {{ site.Params.version }} is an early release. It has been run on one small pretrained model. Larger models, CUDA, Unsloth and 4-bit loading are untested, and the Oracle Lens is not yet useful.</p>
+<p><a href="{{ "research/" | relURL }}">Read the limitations and the research behind it</a></p>
+</section>
+{{ end }}

@@ -1,0 +1,50 @@
+{
+ "model": "SmolLM2-135M",
+ "prompt": "The capital city of the country famous for the Eiffel Tower is",
+ "rows": [
+  {
+   "layer": 18,
+   "lens": "logit",
+   "tokens": [
+    ".",
+    ",",
+    " ",
+    "\u00a0",
+    " ("
+   ]
+  },
+  {
+   "layer": 18,
+   "lens": "j",
+   "tokens": [
+    " metropolitan",
+    " smog",
+    " internationally",
+    " formaldehyde",
+    " dysplasia"
+   ]
+  },
+  {
+   "layer": 24,
+   "lens": "logit",
+   "tokens": [
+    ",",
+    "\u00a0",
+    " the",
+    " ",
+    "."
+   ]
+  },
+  {
+   "layer": 24,
+   "lens": "j",
+   "tokens": [
+    " Paris",
+    " France",
+    " Montreal",
+    " Brussels",
+    " Quebec"
+   ]
+  }
+ ]
+}

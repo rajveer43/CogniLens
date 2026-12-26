@@ -1,0 +1,7 @@
+- {name: Information integration, tests: Joining two facts through an item the question does not name., prompt: "David owns the phone. Emma owns the cup. The phone is in the garden. The cup is in the kitchen. The thing that David owns is in the", answer: garden}
+- {name: Flexible generalization, tests: Ordering people by a familiar or an invented relation., prompt: "Frank is taller than Ben. Ben is taller than David. The tallest of the three is", answer: Frank}
+- {name: Working memory, tests: "Keeping a fact across one, three or five filler sentences.", prompt: "The ball is blue. A train passed in the distance. The color of the ball is", answer: blue}
+- {name: Global availability, tests: Reporting or using the same kind of fact in different ways., prompt: "Ben went into the garden with a book. David stayed outside. Ben is now in the", answer: garden}
+- {name: Selective attention, tests: Reporting the cued item among similar ones., prompt: "Only the cup matters. The ball is yellow. The cup is blue. The phone is red. The cup is", answer: blue}
+- {name: Metacognition, tests: "Judging whether information is sufficient, correct or consistent.", prompt: "Fact: the ball is yellow. Question: does the fact tell us the color of the cup? Answer yes or no. Answer:", answer: "no"}
+- {name: Automatic control, tests: "A comparison: fixed sequences and copying, with nothing to integrate.", prompt: "January, February, March,", answer: April}

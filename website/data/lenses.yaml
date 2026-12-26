@@ -1,0 +1,36 @@
+- name: Logit Lens
+  anchor: logit-lens
+  reads: Next tokens, through the model's own output layer.
+  needs: Nothing. It works straight away.
+  status: Exact.
+  detail: Skips the remaining layers and asks what the model would predict right now. It is quick, but often hard to read in early layers.
+- name: J-Lens
+  anchor: j-lens
+  reads: Tokens the activation makes the model more likely to say, now or later.
+  needs: A text corpus.
+  status: Matches the authors' estimator on a tiny Qwen3 model.
+  detail: Averages how the final layer responds to a change in this one, then reads the result through the output layer.
+- name: R-Lens
+  anchor: r-lens
+  reads: The same as the J-Lens, using relevance instead of plain gradients.
+  needs: A text corpus.
+  status: Matches the authors' rules on a tiny Qwen3 model. Some other model types use documented CogniLens extensions.
+  detail: Treats normalisation scales and gates as constants, so that credit goes to content.
+- name: J++ Lens
+  anchor: j-lens_1
+  reads: The same as the R-Lens, after giving less weight to incoherent groups of activations.
+  needs: A text corpus and labelled prompts.
+  status: Same clusters and per-cluster maps as the authors' code. Learned weights differ slightly.
+  detail: Groups activations into clusters, fits one map for each, and learns how much to trust each map.
+- name: Template Lens
+  anchor: template-lens
+  reads: Whole phrases from a list you choose.
+  needs: Example contexts for each phrase.
+  status: Published formula. The bundled list of 27 phrases is only a small example.
+  detail: Compares an activation with the typical state just before a phrase is said.
+- name: Oracle Lens
+  anchor: oracle-lens
+  reads: Free-form phrases.
+  needs: A text corpus and two fine-tuned copies of the model.
+  status: Written from the paper, without official code. Not yet trained to a useful level.
+  detail: Trains one copy of the model to describe an activation, and another to check the description.

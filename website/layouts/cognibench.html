@@ -1,0 +1,8 @@
+{{ define "main" }}<div class="prose"><h1>{{ .Title }}</h1>{{ .Content }}</div>
+{{ range hugo.Data.tasks }}<section class="entry"><h2>{{ .name }}</h2><div><p>{{ .tests }}</p>
+<p class="sample">{{ .prompt }} <mark>{{ .answer }}</mark></p></div></section>{{ end }}
+<div class="prose"><h2>How it is controlled</h2>
+<ul><li>Training, validation and test prompts use different wordings.</li><li>Every prompt has a twin with a different answer, and a control concept that should not be read.</li><li>Yes/no tasks are balanced, so always answering "yes" scores about half.</li><li>Prompts are generated from a seed and have not been validated by people.</li></ul>
+<p>A score describes performance on these prompts. It does not measure a workspace, self-knowledge or consciousness.</p>
+<div class="copy"><code id="bench">cognilens benchmark generate cognibench --output cognibench.jsonl</code><button type="button" data-copy="bench">Copy</button></div>
+<p><a href="{{ site.Params.docs }}benchmarks/">Read the benchmark documentation</a></p></div>{{ end }}

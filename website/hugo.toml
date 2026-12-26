@@ -1,0 +1,38 @@
+baseURL = "https://rajveer43.github.io/CogniLens/"
+locale = "en"
+title = "CogniLens"
+disableKinds = ["taxonomy", "term", "rss", "section"]
+enableRobotsTXT = true
+
+[params]
+  tagline = "Exploring the Hidden Mechanics of Intelligence."
+  description = "An open-source Python framework that reads what language models represent through six interpretability lenses, and tests whether it matters."
+  author = "Rajveer Rathod"
+  version = "0.1.0"
+  repo = "https://github.com/rajveer43/CogniLens"
+  docs = "https://cognilens.readthedocs.io/en/latest/"
+  install = "pip install git+https://github.com/rajveer43/CogniLens"
+
+[markup.highlight]
+  noClasses = false  # colours are set in main.css, for light and dark
+
+[[menus.main]]
+  name = "Lenses"
+  pageRef = "/lenses"
+  weight = 1
+[[menus.main]]
+  name = "CogniBench"
+  pageRef = "/cognibench"
+  weight = 2
+[[menus.main]]
+  name = "Research"
+  pageRef = "/research"
+  weight = 3
+
+# The logo files live once, in assets/logo at the top of the repository.
+[[module.mounts]]
+  source = "../assets/logo"
+  target = "static/img"
+[[module.mounts]]
+  source = "static"
+  target = "static"

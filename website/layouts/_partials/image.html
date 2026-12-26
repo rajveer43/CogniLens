@@ -1,0 +1,2 @@
+<picture><source media="(prefers-color-scheme: dark)" srcset="{{ printf "img/%s" .dark | relURL }}"><img src="{{ printf "img/%s" .light | relURL }}" alt="{{ .alt }}" width="{{ .w }}" height="{{ .h }}"></picture>
+{{- /* trim */ -}}
