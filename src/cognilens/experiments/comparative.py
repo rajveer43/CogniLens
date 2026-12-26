@@ -11,7 +11,7 @@ from typing import Any
 
 from cognilens.activations.hooks import resolve_layers
 from cognilens.analysis.causal import baseline_statistics, intervention_statistics, readout_statistics
-from cognilens.benchmarks import Benchmark, WorkspaceBench
+from cognilens.benchmarks import Benchmark, CogniBench
 from cognilens.experiments.configuration import AnalysisSection, ExperimentConfig
 from cognilens.experiments.reproducibility import describe_model, environment, set_seed, tensors_hash
 from cognilens.experiments.runner import StageRunner
@@ -65,7 +65,7 @@ class ExperimentResults:
 
 class ComparativeExperiment:
     def __init__(self, model: CogniModel, lenses: LensSuite | Iterable[str] = ("logit",),
-                 benchmark: Benchmark | str = "workspace", interventions: Iterable[str] = ("ablation",),
+                 benchmark: Benchmark | str = "cognibench", interventions: Iterable[str] = ("ablation",),
                  output_dir: str | Path | None = None, analysis: AnalysisSection | None = None,
                  name: str = "experiment"):
         self.model = model
@@ -78,12 +78,12 @@ class ComparativeExperiment:
     def _dataset(self, dataset, split, seed) -> Benchmark:
         chosen = dataset if dataset is not None else self.benchmark
         if isinstance(chosen, str):
-            if chosen in ("workspace", "workspace_bench"):
-                chosen = WorkspaceBench.create(seed=seed)
+            if chosen == "cognibench":
+                chosen = CogniBench.create(seed=seed)
             elif Path(chosen).is_file():
-                chosen = WorkspaceBench.from_jsonl(chosen)
+                chosen = CogniBench.from_jsonl(chosen)
             else:
-                raise ValueError(f"Unknown dataset {chosen!r}: use 'workspace_bench', a JSONL path or a Benchmark.")
+                raise ValueError(f"Unknown dataset {chosen!r}: use 'cognibench', a JSONL path or a Benchmark.")
         kept = chosen.filter(split=split) if split else chosen
         if not len(kept):
             raise ValueError(f"The dataset has no examples in split {split!r}.")
@@ -180,7 +180,7 @@ def experiment_from_config(config: ExperimentConfig, output_dir: str | Path) -> 
         if name in config.lens_checkpoints:
             suite[name].load(config.lens_checkpoints[name])
     d = config.dataset
-    bench = (WorkspaceBench.create(d.categories, config.experiment.seed, d.per_template)
-             if d.name in ("workspace", "workspace_bench") else WorkspaceBench.from_jsonl(d.name))
+    bench = (CogniBench.create(d.categories, config.experiment.seed, d.per_template)
+             if d.name == "cognibench" else CogniBench.from_jsonl(d.name))
     return ComparativeExperiment(model, suite, bench, config.interventions, output_dir, config.analysis,
                                  config.experiment.name)

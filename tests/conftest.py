@@ -47,12 +47,12 @@ def ids():
 
 @pytest.fixture(scope="session")
 def word_model():
-    """A tiny Qwen3 with a word-level tokenizer that covers WorkspaceBench."""
+    """A tiny Qwen3 with a word-level tokenizer that covers CogniBench."""
     from tokenizers import Tokenizer, models, pre_tokenizers
 
-    from cognilens import WorkspaceBench
+    from cognilens import CogniBench
     split = pre_tokenizers.Sequence([pre_tokenizers.WhitespaceSplit(), pre_tokenizers.Punctuation()])
-    texts = [t for e in WorkspaceBench.create(seed=42)
+    texts = [t for e in CogniBench.create(seed=42)
              for t in (e.prompt, e.counterpart_prompt, e.expected_answer, e.counterpart_answer)]
     words = sorted({w for t in texts for w, _ in split.pre_tokenize_str(t)})
     vocab = {w: i for i, w in enumerate(["<pad>", "<s>", "</s>", "<unk>", *words])}

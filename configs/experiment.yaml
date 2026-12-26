@@ -8,7 +8,7 @@ model:
   backend: transformers
   precision: float16
 dataset:
-  name: workspace_bench
+  name: cognibench
   split: test
 lenses: [logit, j, jpp, r, template, oracle]
 lens_checkpoints:

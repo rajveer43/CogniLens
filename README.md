@@ -69,9 +69,9 @@ control, _ = engine.run(prompt, answer_id, {18: norm_matched(direction, seed=0)}
 ## Comparative experiment
 
 ```python
-from cognilens import ComparativeExperiment, WorkspaceBench
+from cognilens import ComparativeExperiment, CogniBench
 
-experiment = ComparativeExperiment(model, suite, WorkspaceBench.create(seed=42),
+experiment = ComparativeExperiment(model, suite, CogniBench.create(seed=42),
                                    ["ablation", "activation_patching", "restoration"], output_dir="results/run1")
 results = experiment.run()          # run it again after an interruption and it continues
 results.plot("causal_effect", save_path="causal.png")
@@ -81,12 +81,10 @@ results.generate_report().export("report.html")
 From the command line: `cognilens lens fit`, then `cognilens experiment run configs/experiment.yaml`. See
 [comparative studies](docs/comparative_studies.md).
 
-## WorkspaceBench
+## CogniBench
 
 A synthetic benchmark of six task families plus automatic-processing controls, with separate wordings for each split.
-It is **not** the WorkspaceBench of
-[Blank, Bhatia, Ong and Nanda (2026)](https://www.lesswrong.com/posts/Zeg2JztbdhguL48uH/workspacebench-evaluating-interpretability-methods-for-the),
-which evaluates activation-to-text tools. Say which one you used. See [benchmarks](docs/benchmarks.md).
+See [benchmarks](docs/benchmarks.md).
 
 ## Models and hardware
 

@@ -1,14 +1,14 @@
 import pandas as pd
 import pytest
 
-from cognilens import WorkspaceBench
+from cognilens import CogniBench
 from cognilens.benchmarks import task_names
 from cognilens.benchmarks.metrics import calibration_error, classification, first_rank, ndcg_at_k, recall_at_k
 
 
 @pytest.fixture(scope="module")
 def bench():
-    return WorkspaceBench.create(seed=42)
+    return CogniBench.create(seed=42)
 
 
 def test_every_category_and_split_with_unique_prompts(bench):
@@ -35,13 +35,13 @@ def test_yes_no_items_are_not_one_sided(bench):
 
 
 def test_seeded_and_exported(bench, tmp_path):
-    assert WorkspaceBench.create(seed=42).fingerprint == bench.fingerprint != WorkspaceBench.create(seed=1).fingerprint
+    assert CogniBench.create(seed=42).fingerprint == bench.fingerprint != CogniBench.create(seed=1).fingerprint
     bench.to_jsonl(tmp_path / "b.jsonl")
     bench.to_csv(tmp_path / "b.csv")
-    assert WorkspaceBench.from_jsonl(tmp_path / "b.jsonl").fingerprint == bench.fingerprint
+    assert CogniBench.from_jsonl(tmp_path / "b.jsonl").fingerprint == bench.fingerprint
     assert len(pd.read_csv(tmp_path / "b.csv")) == len(bench)
     with pytest.raises(ValueError, match="Unknown categories"):
-        WorkspaceBench.create(categories=["qualia"])
+        CogniBench.create(categories=["qualia"])
 
 
 def test_metrics():

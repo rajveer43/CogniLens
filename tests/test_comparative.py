@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from cognilens import LensSuite, NotFittedError, WorkspaceBench
+from cognilens import CogniBench, LensSuite, NotFittedError
 from cognilens.experiments import AnalysisSection, ComparativeExperiment, ExperimentConfig, ExperimentResults
 from cognilens.experiments.runner import StageRunner, answer_token, matching_rank
 from cognilens.lenses.j_lens.config import JLensConfig
@@ -18,7 +18,7 @@ FAST = AnalysisSection(bootstrap_samples=200, only_correct=False)  # a random mo
 
 @pytest.fixture(scope="module")
 def bench():
-    return WorkspaceBench.create(seed=42, per_template=4)
+    return CogniBench.create(seed=42, per_template=4)
 
 
 @pytest.fixture(scope="module")

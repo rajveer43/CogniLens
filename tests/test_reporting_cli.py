@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from cognilens import ComparativeExperiment, WorkspaceBench
+from cognilens import CogniBench, ComparativeExperiment
 from cognilens.analysis.visualization import PLOTS, NothingToPlotError, plot_interactive, plot_precision
 from cognilens.cli import main as cli
 from cognilens.experiments import AnalysisSection
@@ -11,7 +11,7 @@ from cognilens.experiments import AnalysisSection
 @pytest.fixture(scope="module")
 def results(word_model):
     analysis = AnalysisSection(bootstrap_samples=200, only_correct=False)
-    return ComparativeExperiment(word_model, ["logit"], WorkspaceBench.create(per_template=3),
+    return ComparativeExperiment(word_model, ["logit"], CogniBench.create(per_template=3),
                                  ["ablation", "activation_patching"], analysis=analysis).run()
 
 
@@ -67,7 +67,7 @@ def test_cli_end_to_end(word_model, tmp_path, monkeypatch, capsys):
 
     bench, lens, out = tmp_path / "b.jsonl", tmp_path / "j.safetensors", tmp_path / "run"
     assert run("model", "inspect", "x") == 0
-    assert run("benchmark", "generate", "workspace", "--output", bench, "--per-template", 2) == 0
+    assert run("benchmark", "generate", "cognibench", "--output", bench, "--per-template", 2) == 0
     settings = '{"skip_first": 1, "rows_per_pass": 32}'
     assert run("lens", "fit", "--model", "x", "--lens", "j", "--corpus", bench, "--output", lens,
                "--config", settings) == 0

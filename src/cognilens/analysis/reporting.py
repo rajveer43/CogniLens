@@ -17,7 +17,7 @@ LIMITATIONS = [
     "A model's statements about itself are behaviour, not evidence of subjective states.",
     "Global Workspace Theory is one contested theory. Task scores inspired by it do not measure consciousness "
     "or welfare.",
-    "WorkspaceBench items are short synthetic prompts, scored on one next token. Results may not transfer.",
+    "CogniBench items are short synthetic prompts, scored on one next token. Results may not transfer.",
     "Lenses depend on their calibration data, layers and precision, all recorded in the manifest.",
     "Interventions can push activations off the model's usual distribution, and controls only partly rule that out.",
 ]

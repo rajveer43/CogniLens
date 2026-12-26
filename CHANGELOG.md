@@ -7,5 +7,5 @@ This project follows [semantic versioning](https://semver.org).
 - Architecture discovery and a common adapter for Hugging Face decoder models; optional Unsloth backend.
 - Six lenses: Logit, J, J++, R, Template and Oracle.
 - Causal interventions with random, norm-matched, unrelated and sham controls.
-- WorkspaceBench, a resumable comparative experiment runner, paired statistics, figures and reports.
+- CogniBench, a resumable comparative experiment runner, paired statistics, figures and reports.
 - The `cognilens` command.

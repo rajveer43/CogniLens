@@ -1,4 +1,4 @@
-"""CogniLens's WorkspaceBench: small synthetic tasks inspired by Global Workspace Theory.
+"""CogniBench: small synthetic tasks inspired by Global Workspace Theory.
 
 It is unrelated to the WorkspaceBench of Blank, Bhatia, Ong and Nanda (2026), which evaluates
 activation-to-text tools. Scores describe task behaviour and are not a measure of consciousness.
@@ -29,12 +29,12 @@ def task_names() -> list[str]:
     return sorted({t.task for t in _TEMPLATES})
 
 
-class WorkspaceBench(Benchmark):
+class CogniBench(Benchmark):
     version = "1"
 
     @classmethod
     def create(cls, categories: Iterable[str] | None = None, seed: int = 42, per_template: int = 20,
-               include_controls: bool = True) -> WorkspaceBench:
+               include_controls: bool = True) -> CogniBench:
         """Generate examples. Each split uses its own wordings, so a test score is on unseen templates.
 
         Templates with few combinations yield fewer than ``per_template`` examples rather than duplicates.
@@ -58,7 +58,7 @@ class WorkspaceBench(Benchmark):
                 seen.add(fields["prompt"])
                 fields.setdefault("control_concept", fields["counterpart_answer"])
                 examples.append(BenchmarkExample(
-                    id=f"workspace_{len(examples):04d}", task=template.task, split=template.split,
+                    id=f"cognibench_{len(examples):04d}", task=template.task, split=template.split,
                     template_id=f"{template.task}/{template.name}",
                     control_type="automatic" if template.task == CONTROL_TASK else "matched_control", **fields))
         return cls(examples, seed)

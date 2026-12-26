@@ -32,7 +32,7 @@ class ModelSection(_Strict):
 
 
 class DatasetSection(_Strict):
-    name: str = Field("workspace_bench", description="'workspace_bench' or a path to an exported JSONL file")
+    name: str = Field("cognibench", description="'cognibench' or a path to an exported JSONL file")
     split: Literal["train", "validation", "test"] | None = "test"
     categories: list[str] | None = None
     per_template: int = Field(20, ge=1)

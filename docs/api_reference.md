@@ -30,7 +30,7 @@ Docstrings hold the details; this page lists the entry points.
 
 ## Benchmarks and experiments
 
-- `WorkspaceBench.create`, `.filter`, `.to_jsonl`, `.to_csv`, `.from_jsonl`; `register_template`
+- `CogniBench.create`, `.filter`, `.to_jsonl`, `.to_csv`, `.from_jsonl`; `register_template`
 - `ComparativeExperiment(model, lenses, benchmark, interventions, output_dir, analysis).run(...)`
 - `ExperimentResults`: `load`, `save`, `records`, `statistics`, `plot`, `generate_report`
 - `ExperimentConfig.from_yaml(path)`

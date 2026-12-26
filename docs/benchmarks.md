@@ -1,6 +1,6 @@
 # Benchmarks
 
-`WorkspaceBench.create(categories, seed, per_template)` generates short prompts scored on the next token.
+`CogniBench.create(categories, seed, per_template)` generates short prompts scored on the next token.
 
 | Task | Tests |
 | --- | --- |
@@ -20,5 +20,3 @@
 - Add tasks with `register_template`. Export with `to_jsonl` and `to_csv`.
 
 Accuracy is a statement about these prompts. It does not measure a workspace, metacognitive access or consciousness.
-
-This is not the benchmark of the same name by Blank, Bhatia, Ong and Nanda (2026).

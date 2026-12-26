@@ -6,7 +6,7 @@
 | `activations` | hooks, typed activation caches, chunked collection |
 | `lenses` | one subpackage per method, plus `LensSuite` |
 | `interventions` | residual-stream edits and controls |
-| `benchmarks` | WorkspaceBench, splits, metrics |
+| `benchmarks` | CogniBench, splits, metrics |
 | `experiments` | configuration, manifest, stages |
 | `analysis` | statistics, figures, reports |
 | `storage` | resumable experiment directories |

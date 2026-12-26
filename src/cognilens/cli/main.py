@@ -39,9 +39,9 @@ def model_inspect(args) -> None:
 
 
 def benchmark_generate(args) -> None:
-    from cognilens import WorkspaceBench
+    from cognilens import CogniBench
 
-    bench = WorkspaceBench.create(args.categories, args.seed, args.per_template)
+    bench = CogniBench.create(args.categories, args.seed, args.per_template)
     (bench.to_csv if args.output.endswith(".csv") else bench.to_jsonl)(args.output)
     print(f"Wrote {len(bench)} examples to {args.output}")
 
@@ -166,8 +166,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(run=model_inspect)
 
     p = group("benchmark", "create benchmarks").add_parser("generate", help="write a benchmark file")
-    p.add_argument("name", choices=["workspace"])
-    p.add_argument("--output", default="workspace_bench.jsonl", help=".jsonl or .csv")
+    p.add_argument("name", choices=["cognibench"])
+    p.add_argument("--output", default="cognibench.jsonl", help=".jsonl or .csv")
     p.add_argument("--categories", nargs="+")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--per-template", type=int, default=20)
