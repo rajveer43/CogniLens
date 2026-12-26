@@ -1,6 +1,14 @@
-# CogniLens
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rajveer43/CogniLens/main/assets/logo/logo-dark.png">
+    <img src="https://raw.githubusercontent.com/rajveer43/CogniLens/main/assets/logo/logo-light.png" width="600" alt="CogniLens. Exploring the Hidden Mechanics of Intelligence.">
+  </picture>
+</h1>
 
-**Exploring the Hidden Mechanics of Intelligence.**
+<p align="center">
+  <a href="https://rajveer43.github.io/CogniLens/">Website</a> ·
+  <a href="https://cognilens.readthedocs.io/">Documentation</a>
+</p>
 
 CogniLens is an open-source, model-agnostic Python framework for studying the internal representations, information
 flow, and computational mechanisms of AI models through six complementary interpretability lenses.
@@ -21,7 +29,7 @@ runs them side by side and separates what can be *read out* from what the model 
 ## Install
 
 ```bash
-pip install cognilens            # once released on PyPI
+pip install git+https://github.com/rajveer43/CogniLens
 pip install -e ".[dev]"          # from a clone
 ```
 
