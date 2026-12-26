@@ -1,0 +1,24 @@
+# Benchmarks
+
+`WorkspaceBench.create(categories, seed, per_template)` generates short prompts scored on the next token.
+
+| Task | Tests |
+| --- | --- |
+| `information_integration` | joining two facts through an item the question does not name |
+| `flexible_generalization` | ordering people by a familiar or an invented relation |
+| `working_memory` | keeping a fact across 1, 3 or 5 filler sentences |
+| `global_availability` | reporting or using the same kind of fact in different ways |
+| `selective_attention` | reporting the cued item among similar ones |
+| `metacognition` | judging whether information is sufficient, correct or consistent |
+| `automatic_control` | copying and fixed associations, with no integration needed |
+
+- Each split has its own wordings (template-level holdout), which also serve as the paraphrases.
+- Every example has a counterpart with a different answer, for patching, and a control concept, for readouts.
+- Yes/no tasks are balanced, so answering one way scores about half.
+- `human_validated` is `False` on generated items. Load checked items with `from_jsonl` and select them with
+  `filter(validated=True)`.
+- Add tasks with `register_template`. Export with `to_jsonl` and `to_csv`.
+
+Accuracy is a statement about these prompts. It does not measure a workspace, metacognitive access or consciousness.
+
+This is not the benchmark of the same name by Blank, Bhatia, Ong and Nanda (2026).

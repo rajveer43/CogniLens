@@ -1,0 +1,10 @@
+torch>=2.2
+transformers>=4.45
+numpy>=1.26
+scipy>=1.11
+pydantic>=2.5
+pandas>=2.0
+matplotlib>=3.8
+safetensors>=0.4
+tqdm>=4.66
+pyyaml>=6.0

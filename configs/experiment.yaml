@@ -1,0 +1,23 @@
+# Fit the lenses first, for example:
+#   cognilens lens fit --model Qwen/Qwen3-4B --lens j --corpus corpus.txt --output lenses/j.safetensors
+experiment:
+  name: qwen3_gwt_comparison
+  seed: 42
+model:
+  name: Qwen/Qwen3-4B
+  backend: transformers
+  precision: float16
+dataset:
+  name: workspace_bench
+  split: test
+lenses: [logit, j, jpp, r, template, oracle]
+lens_checkpoints:
+  j: lenses/j.safetensors
+  jpp: lenses/jpp.safetensors
+  r: lenses/r.safetensors
+  template: lenses/template.safetensors
+  oracle: lenses/oracle.safetensors
+interventions: [ablation, activation_patching, restoration]
+analysis:
+  bootstrap_samples: 2000
+  confidence_level: 0.95

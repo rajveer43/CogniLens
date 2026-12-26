@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from collections.abc import Sequence
 from typing import Any
 
@@ -22,6 +23,8 @@ from cognilens.lenses.oracle_lens.training import (
     train_reconstructor,
 )
 from cognilens.lenses.template_lens.whitening import Moments, inverse_sqrt
+
+log = logging.getLogger(__name__)
 
 
 class OracleLens(Lens):
@@ -90,7 +93,13 @@ class OracleLens(Lens):
             "reconstructor_loss": summary(losses), "oracle_loss": summary(imitation), "rl_reward": summary(rewards),
             "num_documents": len(docs), "model_dtype": str(self.model.dtype), "training_dtype": "torch.float32"}
         held_out = torch.cat([points[1:] for points in raw[3]])
-        self.fit_info["held_out"] = self.evaluate(held_out[:64])
+        scores = self.evaluate(held_out[:64])
+        self.fit_info["held_out"] = scores
+        self.fit_info["beats_shuffled_control"] = scores["explained_variance"] > scores["shuffled_control"]
+        if not self.fit_info["beats_shuffled_control"]:
+            log.warning("oracle lens: held-out phrases explain no more of their own activation (%.4f) than of another "
+                        "one (%.4f). Its readouts are not informative; train longer on more text.",
+                        scores["explained_variance"], scores["shuffled_control"])
         return self
 
     @torch.no_grad()
@@ -146,7 +155,8 @@ class OracleLens(Lens):
         shaped = [labels[i * positions:(i + 1) * positions] for i in range(batch)]
         return Readout(self.name, layer, shaped, indices.reshape(batch, positions, -1),
                        scores.reshape(batch, positions, -1), "nnls_coefficient",
-                       extra={"explained_variance": explained, "mode": self.config.mode})
+                       extra={"explained_variance": explained, "mode": self.config.mode,
+                              "beats_shuffled_control": self.fit_info["beats_shuffled_control"]})
 
     def phrase_directions(self, phrases: list[tuple[int, ...]]) -> torch.Tensor:
         """Template-style directions ``(Sigma + lambda I)^(-1/2) r(phrase)`` for token-id phrases."""

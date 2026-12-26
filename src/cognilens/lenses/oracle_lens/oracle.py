@@ -26,9 +26,9 @@ class Oracle(nn.Module):
         self.body = self.lm.model
         eos = getattr(subject.model.config, "eos_token_id", None)
         self.separator = int((eos[0] if isinstance(eos, (list, tuple)) else eos) or 0)
-        # transformers is renaming past_key_values to cache.
+        # transformers is renaming past_key_values to cache; use whichever this model declares.
         accepted = inspect.signature(type(self.body).forward).parameters
-        self.cache_argument = "cache" if "cache" in accepted else "past_key_values"
+        self.cache_argument = "past_key_values" if "past_key_values" in accepted else "cache"
         weight = self.lm.get_embeddings().weight.detach()
         self.scale = weight.norm(dim=-1).median().item()
 

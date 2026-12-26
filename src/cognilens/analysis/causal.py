@@ -22,7 +22,7 @@ def _group(records: list[dict], *keys: str) -> dict[tuple, list[dict]]:
     out = defaultdict(list)
     for r in records:
         out[tuple(r[k] for k in keys)].append(r)
-    return dict(sorted(out.items(), key=lambda kv: tuple(map(str, kv[0]))))
+    return dict(sorted(out.items()))  # each key position holds one type, so layers sort as numbers
 
 
 def baseline_statistics(records: list[dict], samples: int, confidence: float, seed: int) -> dict[str, Any]:

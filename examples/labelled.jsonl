@@ -1,0 +1,12 @@
+{"prompt": "The capital city of the country famous for the Eiffel Tower is", "concepts": ["France"], "group": "facts"}
+{"prompt": "The language spoken in the country whose capital is Rome is", "concepts": ["Italy"], "group": "facts"}
+{"prompt": "The color of the planet fourth from the Sun is", "concepts": ["Mars"], "group": "facts"}
+{"prompt": "The number of legs on the animal that spins webs is", "concepts": ["spider"], "group": "facts"}
+{"prompt": "She blew out the candles on her cake while everyone sang to her", "concepts": ["birthday"], "group": "scenes"}
+{"prompt": "He opened his umbrella and stepped over the puddles", "concepts": ["rain"], "group": "scenes"}
+{"prompt": "They exchanged rings and everybody in the church stood up", "concepts": ["wedding"], "group": "scenes"}
+{"prompt": "The students closed their books when the bell rang", "concepts": ["school"], "group": "scenes"}
+{"prompt": "Hot is to cold as day is to", "concepts": ["night"], "group": "relations"}
+{"prompt": "Up is to down as left is to", "concepts": ["right"], "group": "relations"}
+{"prompt": "The opposite of black is", "concepts": ["white"], "group": "relations"}
+{"prompt": "The opposite of small is", "concepts": ["large"], "group": "relations"}

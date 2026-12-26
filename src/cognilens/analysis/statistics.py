@@ -46,9 +46,9 @@ def paired_permutation(a, b, samples: int = 10000, seed: int = 0) -> float:
     n, observed = len(difference), abs(difference.mean())
     if n <= 12:
         signs = 1 - 2 * ((np.arange(2**n)[:, None] >> np.arange(n)) & 1)
-        return float((np.abs(signs @ difference / n) >= observed - 1e-12).mean())
+        return float((np.abs((signs * difference).mean(1)) >= observed - 1e-12).mean())
     signs = np.random.default_rng(seed).choice([-1, 1], (samples, n))
-    return float(((np.abs(signs @ difference / n) >= observed - 1e-12).sum() + 1) / (samples + 1))
+    return float(((np.abs((signs * difference).mean(1)) >= observed - 1e-12).sum() + 1) / (samples + 1))
 
 
 def mcnemar(a: Sequence[bool], b: Sequence[bool]) -> float:

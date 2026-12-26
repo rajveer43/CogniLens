@@ -45,3 +45,20 @@ def test_cache_round_trip(qwen, ids, tmp_path):
     assert torch.equal(loaded[2], cache[2])
     with pytest.raises(KeyError, match="captured layers"):
         loaded[1]
+
+
+def test_chunked_collection_and_disk_cache(word_model, tmp_path, monkeypatch):
+    from cognilens.activations import collect_activations
+    texts = ["the cup is red", "the hat is blue", "the key is green"]
+    first = list(collect_activations(word_model, texts, [1], batch_size=2, cache_dir=tmp_path))
+    assert [c[1].shape[0] for c in first] == [2, 1]
+    monkeypatch.setattr(type(word_model), "capture_activations", None)  # a second pass must not run the model
+    again = list(collect_activations(word_model, texts, [1], batch_size=2, cache_dir=tmp_path))
+    assert all(torch.equal(a[1], b[1]) for a, b in zip(first, again, strict=True))
+
+
+def test_batch_size_fits_the_budget():
+    from cognilens.utils.memory import activation_bytes, batch_size_for
+    one = activation_bytes(128, 4, 512, torch.float16)
+    assert batch_size_for(128, 4, 512, torch.float16, one * 10) == 10
+    assert batch_size_for(128, 4, 512, torch.float16, 1) == 1

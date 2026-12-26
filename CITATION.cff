@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use CogniLens, please cite it and the papers behind the lenses you use (see README)."
+title: "CogniLens"
+abstract: "A model-agnostic Python framework for studying the internal representations of AI models through six interpretability lenses."
+type: software
+license: Apache-2.0
+version: 0.1.0
+authors:
+  - name: "CogniLens contributors"

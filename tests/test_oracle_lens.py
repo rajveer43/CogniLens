@@ -33,7 +33,8 @@ def test_lightweight_fit_trains_and_round_trips(qwen, corpus, tmp_path):
     assert info["follows_published_stages"] is False and info["rl_reward"] is None
     assert info["reconstructor_loss"]["last"] < info["reconstructor_loss"]["first"]
     assert info["oracle_loss"]["last"] < info["oracle_loss"]["first"]
-    assert {"explained_variance", "shuffled_control"} <= info["held_out"].keys()
+    held_out = info["held_out"]
+    assert info["beats_shuffled_control"] == (held_out["explained_variance"] > held_out["shuffled_control"])
 
     hidden = qwen.capture_activations(corpus[0], [1])[1][:, :3]
     out = lens.read(hidden, 1, top_k=3)

@@ -10,6 +10,7 @@ import matplotlib
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.figure import Figure
+from matplotlib.ticker import MaxNLocator
 
 INK, MUTED, GRID, AXIS, EMPTY = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#f3f3f3"
 # Color and marker belong to the lens, whichever lenses a figure shows. The order was validated for
@@ -35,7 +36,7 @@ def _lenses(names) -> list[str]:
 def _figure(title: str, note: str, width=7.2, height=4.2):
     figure = Figure(figsize=(width, height), dpi=160, facecolor="white", layout="constrained")
     axes = figure.add_subplot()
-    axes.set_title(title, loc="left", fontsize=11, fontweight="semibold", color=INK, pad=10)
+    axes.set_title(title, loc="left", fontsize=11, fontweight="bold", color=INK, pad=10)
     for side in ("top", "right"):
         axes.spines[side].set_visible(False)
     for side in ("left", "bottom"):
@@ -109,6 +110,7 @@ def _recall(results):
         axes.plot(x, [r["recall"]["estimate"] for r in mine], marker=marker, color=color, lw=2, ms=6, mec="white",
                   mew=0.8, label=f"{NAMES[lens]} (n={mine[0]['n']})")
     axes.set(xlabel="Layer", ylabel="Recall of the target concept", ylim=(-0.02, 1.02))
+    axes.xaxis.set_major_locator(MaxNLocator(integer=True))
     axes.grid(axis="y", color=GRID, lw=0.8)
     axes.legend(frameon=False, fontsize=8, labelcolor=INK, loc="center left", bbox_to_anchor=(1, 0.5))
     return figure

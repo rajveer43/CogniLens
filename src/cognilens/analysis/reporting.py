@@ -33,6 +33,17 @@ def _num(value: float | None, digits: int = 2) -> str:
     return "n/a" if value is None else f"{value:.{digits}f}"
 
 
+def _finding(row: dict) -> str:
+    """State a direction only where the corrected test and the interval both support it."""
+    name, gap = f"{NAMES.get(row['lens'], row['lens'])} at layer {row['layer']}", row["excess_over_norm_matched"]
+    if row["p_holm"] < 0.05 and gap["low"] > 0:
+        return f"{name}: removing the concept direction hurt the answer more than a random change of the same size."
+    if row["p_holm"] < 0.05 and gap["high"] < 0:
+        return (f"{name}: removing the concept direction hurt the answer less than a random change of the same size, "
+                "so this direction does not carry the answer here.")
+    return f"{name}: no reliable difference from the norm-matched control."
+
+
 class Report:
     """Sections are ``(heading, paragraphs, table, figure metrics)``; every export renders the same ones."""
 
@@ -73,15 +84,7 @@ class Report:
         eligible = (f"{stats['num_eligible_for_intervention']} of {stats['num_examples']} examples were eligible for "
                     "intervention" + (", because only examples the unedited model answers correctly are used."
                                       if identity["analysis"]["only_correct"] else "."))
-        # A statement appears only where the corrected test supports it.
-        findings = []
-        for r in causal["ablation"]:
-            name, low = f"{NAMES.get(r['lens'], r['lens'])} at layer {r['layer']}", r["excess_over_norm_matched"]["low"]
-            if r["p_holm"] < 0.05 and low > 0:
-                findings.append(f"{name}: removing the concept direction hurt the answer more than a random change "
-                                "of the same size.")
-            else:
-                findings.append(f"{name}: no reliable difference from the norm-matched control.")
+        findings = [_finding(r) for r in causal["ablation"]]
         restored = [f"{NAMES.get(r['lens'], r['lens'])} at layer {r['layer']}: recovery {_ci(r['recovery'])} on "
                     f"{r['n']} examples; {r['too_little_damage']} had too little damage to measure recovery."
                     for r in causal["restoration"]]

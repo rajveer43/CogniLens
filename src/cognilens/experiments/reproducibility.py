@@ -14,7 +14,7 @@ import torch
 from cognilens.models.base import CogniModel
 from cognilens.version import __version__
 
-_PACKAGES = ("torch", "transformers", "numpy", "scipy", "scikit-learn", "pydantic", "pandas", "safetensors",
+_PACKAGES = ("torch", "transformers", "numpy", "scipy", "pydantic", "pandas", "safetensors",
              "bitsandbytes", "unsloth")
 
 

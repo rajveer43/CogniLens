@@ -48,6 +48,14 @@ def test_report_separates_evidence_and_always_has_limitations(results, tmp_path)
         report.export(tmp_path / "r.pdf")
 
 
+@pytest.mark.parametrize("low, high, p, words", [(0.1, 0.5, 0.01, "more than"), (-0.9, -0.3, 0.001, "less than"),
+                                                 (0.01, 0.1, 0.06, "no reliable"), (-0.1, 0.2, 0.01, "no reliable")])
+def test_findings_state_the_direction(low, high, p, words):
+    from cognilens.analysis.reporting import _finding
+    gap = {"low": low, "high": high}
+    assert words in _finding({"lens": "j", "layer": 1, "p_holm": p, "excess_over_norm_matched": gap})
+
+
 def test_cli_end_to_end(word_model, tmp_path, monkeypatch, capsys):
     import cognilens
     monkeypatch.setattr(cognilens.CogniModel, "from_pretrained", classmethod(lambda cls, *a, **k: word_model))

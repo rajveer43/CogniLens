@@ -27,6 +27,11 @@ def test_known_values():
     assert topk_overlap([" Red", "blue"], ["red", ""]) == 0.5
 
 
+def test_layers_sort_as_numbers():
+    from cognilens.analysis.causal import _group
+    assert [k for _, k in _group([{"a": "j", "b": x} for x in (12, 6, 24)], "a", "b")] == [6, 12, 24]
+
+
 def test_missing_values_are_an_error():
     with pytest.raises(ValueError, match="missing"):
         paired_bootstrap([1, float("nan")], [0, 0])
