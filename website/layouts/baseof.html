@@ -20,19 +20,20 @@
 <meta property="og:image" content="{{ "img/social-preview.png" | absURL }}">
 <meta property="og:image:alt" content="CogniLens logo">
 <meta name="twitter:card" content="summary_large_image">
-{{ $css := resources.Get "css/main.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{ $css := resources.Get "css/main.css" | minify | fingerprint }}<link rel="preload" href="{{ "fonts/geist-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{ $js := resources.Get "js/copy.js" | minify | fingerprint }}<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="wrap">
 <a class="brand" href="{{ site.Home.RelPermalink }}">{{ partial "image.html" (dict "light" "icon-light-96.png" "dark" "icon-dark-96.png" "alt" "" "w" 36 "h" 36) }}<span>CogniLens</span></a>
-<nav aria-label="Main">
-{{- $here := . }}{{ range site.Menus.main }}<a href="{{ .URL }}"{{ if $here.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>{{ end -}}
-<a href="{{ site.Params.docs }}">Docs</a><a href="{{ site.Params.repo }}">GitHub</a></nav>
+<nav class="desktop-nav" aria-label="Main">{{ partial "navigation.html" . }}</nav>
+<details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile">{{ partial "navigation.html" . }}</nav></details>
 </div></header>
 <main id="main" class="wrap">{{ block "main" . }}{{ end }}</main>
-<footer><div class="wrap"><p>CogniLens {{ site.Params.version }}, by {{ site.Params.author }}. Apache-2.0.</p>
-<p>It measures computation. It does not detect consciousness or feelings.</p></div></footer>
+<footer><div class="wrap"><div><strong>CogniLens</strong><p>Version {{ site.Params.version }} · {{ site.Params.author }} · Apache-2.0</p></div>
+<div class="footer-links"><a href="{{ site.Params.docs }}">Documentation</a><a href="{{ site.Params.repo }}">GitHub</a><a href="https://doi.org/10.5281/zenodo.25653893">DOI</a></div>
+<p class="footer-note">CogniLens studies computation. It does not detect consciousness or feelings.</p></div></footer>
 </body>
 </html>

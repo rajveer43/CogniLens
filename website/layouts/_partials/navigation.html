@@ -1,0 +1,3 @@
+{{- $here := . -}}
+{{ range site.Menus.main }}<a href="{{ .URL }}"{{ if $here.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}
+<a href="{{ site.Params.docs }}">Docs</a><a href="{{ site.Params.repo }}">GitHub</a>

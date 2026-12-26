@@ -43,3 +43,5 @@ No step proves the next. **Nothing CogniLens reports shows that a model is consc
   license = {Apache-2.0}
 }
 ```
+
+Cite CogniLens with the [project DOI](https://doi.org/10.5281/zenodo.25653893). For release 0.1.0, use the [version DOI](https://doi.org/10.5281/zenodo.25653894).
