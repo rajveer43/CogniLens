@@ -22,6 +22,9 @@ visualization = ["plotly>=5.20"]
 dev = ["pytest>=8", "pytest-xdist>=3.5", "ruff>=0.5", "build>=1.2", "nbformat>=5", "nbclient>=0.10", "ipykernel>=6"]
 all = ["cognilens[unsloth,quantization,visualization]"]
 
+[project.scripts]
+cognilens = "cognilens.cli.main:main"
+
 [tool.hatch.version]
 path = "src/cognilens/version.py"
 

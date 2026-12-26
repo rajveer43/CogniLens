@@ -21,6 +21,19 @@ class LabelledPrompt:
     candidates: tuple[tuple[int, ...], ...]
     group: str = "default"
 
+    @classmethod
+    def from_concepts(cls, tokenizer: Any, prompt: str, concepts: list[str], group: str = "default") -> LabelledPrompt:
+        """Use every single-token spelling of each concept (leading space, capitalised)."""
+        candidates = []
+        for concept in concepts:
+            forms = {space + word for word in (concept, concept.capitalize()) for space in ("", " ")}
+            encoded = [tokenizer.encode(form, add_special_tokens=False) for form in sorted(forms)]
+            ids = tuple(sorted({e[0] for e in encoded if len(e) == 1}))
+            if not ids:
+                raise ValueError(f"{concept!r} is not a single token for this model, so J++ cannot be fitted on it.")
+            candidates.append(ids)
+        return cls(prompt, tuple(candidates), group)
+
 
 @dataclass(frozen=True)
 class SearchResult:
