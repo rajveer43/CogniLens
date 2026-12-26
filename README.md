@@ -6,6 +6,14 @@
 </h1>
 
 <p align="center">
+  <a href="https://pypi.org/project/cognilens/"><img src="https://img.shields.io/pypi/v/cognilens" alt="PyPI version"></a>
+  <a href="https://cognilens.readthedocs.io/en/latest/"><img src="https://readthedocs.org/projects/cognilens/badge/?version=latest" alt="Documentation status"></a>
+  <a href="https://github.com/rajveer43/CogniLens/actions/workflows/ci.yml"><img src="https://github.com/rajveer43/CogniLens/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+  <a href="https://github.com/rajveer43/CogniLens/blob/main/pyproject.toml"><img src="https://img.shields.io/badge/python-3.10%2B-blue" alt="Python 3.10 or later"></a>
+  <a href="https://github.com/rajveer43/CogniLens/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License: Apache-2.0"></a>
+</p>
+
+<p align="center">
   <a href="https://rajveer43.github.io/CogniLens/">Website</a> ·
   <a href="https://cognilens.readthedocs.io/">Documentation</a>
 </p>
