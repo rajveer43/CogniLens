@@ -6,6 +6,9 @@ pytest -n auto
 ruff check src tests examples
 ```
 
+Preview the website with `hugo server --source website`, and the documentation with
+`pip install -r docs/requirements.txt && mkdocs serve`.
+
 - Tests use tiny random models and must not download anything.
 - A lens change needs a test against its definition, not only a shape check. For published methods, compare with the
   authors' code and say how in the pull request.

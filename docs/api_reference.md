@@ -1,6 +1,6 @@
-# API reference
+# API overview
 
-Docstrings hold the details; this page lists the entry points.
+This page lists the entry points. [API details](api_details.md) has the signatures and docstrings.
 
 ## Models
 

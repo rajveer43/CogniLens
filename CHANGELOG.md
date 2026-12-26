@@ -9,3 +9,4 @@ This project follows [semantic versioning](https://semver.org).
 - Causal interventions with random, norm-matched, unrelated and sham controls.
 - CogniBench, a resumable comparative experiment runner, paired statistics, figures and reports.
 - The `cognilens` command.
+- Logo, project website and hosted documentation.

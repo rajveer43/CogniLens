@@ -7,7 +7,7 @@
    cognilens lens fit --model MODEL --lens jpp --corpus corpus.txt --labelled labelled.jsonl --output lenses/jpp.safetensors
    ```
 
-2. Describe the run in YAML ([example](../configs/experiment.yaml)) and start it.
+2. Describe the run in YAML ([example](https://github.com/rajveer43/CogniLens/blob/main/configs/experiment.yaml)) and start it.
 
    ```bash
    cognilens experiment run configs/experiment.yaml --output results/run1

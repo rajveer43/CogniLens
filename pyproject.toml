@@ -22,6 +22,12 @@ visualization = ["plotly>=5.20"]
 dev = ["pytest>=8", "pytest-xdist>=3.5", "ruff>=0.5", "build>=1.2", "nbformat>=5", "nbclient>=0.10", "ipykernel>=6"]
 all = ["cognilens[unsloth,quantization,visualization]"]
 
+[project.urls]
+Homepage = "https://rajveer43.github.io/CogniLens/"
+Documentation = "https://cognilens.readthedocs.io/"
+Repository = "https://github.com/rajveer43/CogniLens"
+Changelog = "https://github.com/rajveer43/CogniLens/blob/main/CHANGELOG.md"
+
 [project.scripts]
 cognilens = "cognilens.cli.main:main"
 
@@ -30,6 +36,9 @@ path = "src/cognilens/version.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/cognilens"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/website", "/assets", "/docs/assets"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

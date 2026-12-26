@@ -14,8 +14,13 @@ size. Readouts are correlational. To test whether a direction is used, intervene
 
 Published by Gurnee et al. (2026).
 
-    J_l = E[ d h_target,t' / d h_l,t ]  over prompts, positions t and t' >= t
-    readout = softmax(U(J_l h_l))
+$$
+J_l = \mathbb{E}_{\text{prompts},\; t,\; t' \ge t}\left[\frac{\partial h_{\text{target},t'}}{\partial h_{l,t}}\right]
+$$
+
+$$
+\text{readout} = \mathrm{softmax}(U(J_l h_l))
+$$
 
 - **Measures:** tokens the activation makes the model more disposed to say, now or later, on average.
 - **Assumes:** one averaged linear map describes the later layers.
@@ -51,7 +56,9 @@ Published by Blank and Bhatia (2026), using RelP. The J-Lens estimator runs on a
 
 Published by Ayonrinde and Lindsey (2026).
 
-    J_l = sum_i w_l,i E[ relevance Jacobian | h_l in cluster i ]
+$$
+J_l = \sum_i w_{l,i}\, \mathbb{E}\left[\text{relevance Jacobian} \mid h_l \in \text{cluster } i\right]
+$$
 
 1. Normalise and centre activations, project them on 64 principal components, and cluster with k-means (8 clusters).
 2. Average one relevance Jacobian per cluster. Clusters under 50 positions use the pooled map.
@@ -71,7 +78,9 @@ Published by Ayonrinde and Lindsey (2026).
 
 Published by Gurnee et al. (2026), appendix.
 
-    t_w = (Sigma + lambda I)^-1 (mu_w - mu)
+$$
+t_w = (\Sigma + \lambda I)^{-1} (\mu_w - \mu)
+$$
 
 `mu_w` is the mean residual at the end of passages that phrase `w` would naturally continue.
 

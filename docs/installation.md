@@ -3,7 +3,13 @@
 CogniLens needs Python 3.10 or later and PyTorch 2.2 or later.
 
 ```bash
-git clone <repository> && cd CogniLens
+pip install git+https://github.com/rajveer43/CogniLens
+```
+
+To work on the code, or to run the examples and notebooks:
+
+```bash
+git clone https://github.com/rajveer43/CogniLens && cd CogniLens
 pip install -e ".[dev]"
 ```
 
