@@ -1,0 +1,163 @@
+{
+  "$defs": {
+    "Ablation": {
+      "additionalProperties": false,
+      "properties": {
+        "damage": {
+          "$ref": "#/$defs/Conditions",
+          "description": "Drop in answer log-probability, in nats"
+        },
+        "kl": {
+          "$ref": "#/$defs/Conditions"
+        },
+        "correct": {
+          "$ref": "#/$defs/ConditionsCorrect"
+        }
+      },
+      "required": [
+        "damage",
+        "kl",
+        "correct"
+      ],
+      "title": "Ablation",
+      "type": "object"
+    },
+    "Conditions": {
+      "additionalProperties": false,
+      "properties": {
+        "ablated": {
+          "title": "Ablated",
+          "type": "number"
+        },
+        "random": {
+          "title": "Random",
+          "type": "number"
+        },
+        "norm_matched": {
+          "title": "Norm Matched",
+          "type": "number"
+        },
+        "sham": {
+          "title": "Sham",
+          "type": "number"
+        },
+        "unrelated": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unrelated"
+        }
+      },
+      "required": [
+        "ablated",
+        "random",
+        "norm_matched",
+        "sham",
+        "unrelated"
+      ],
+      "title": "Conditions",
+      "type": "object"
+    },
+    "ConditionsCorrect": {
+      "additionalProperties": false,
+      "properties": {
+        "ablated": {
+          "title": "Ablated",
+          "type": "boolean"
+        },
+        "random": {
+          "title": "Random",
+          "type": "boolean"
+        },
+        "norm_matched": {
+          "title": "Norm Matched",
+          "type": "boolean"
+        },
+        "sham": {
+          "title": "Sham",
+          "type": "boolean"
+        },
+        "unrelated": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unrelated"
+        }
+      },
+      "required": [
+        "ablated",
+        "random",
+        "norm_matched",
+        "sham",
+        "unrelated"
+      ],
+      "title": "ConditionsCorrect",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One line of ``predictions.jsonl`` in the lenses track.",
+  "properties": {
+    "example": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Example",
+      "type": "string"
+    },
+    "representable": {
+      "description": "False if the lens has no direction for the concept",
+      "title": "Representable",
+      "type": "boolean"
+    },
+    "labels": {
+      "description": "Top 10 labels at the last token, best first",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10,
+      "title": "Labels",
+      "type": "array"
+    },
+    "model_correct": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null if the example is not scorable",
+      "title": "Model Correct"
+    },
+    "ablation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Ablation"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "example",
+    "representable",
+    "labels",
+    "model_correct",
+    "ablation"
+  ],
+  "title": "LensPrediction",
+  "type": "object"
+}

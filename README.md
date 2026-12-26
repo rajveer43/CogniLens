@@ -102,6 +102,10 @@ From the command line: `cognilens lens fit`, then `cognilens experiment run conf
 A synthetic benchmark of six task families plus automatic-processing controls, with separate wordings for each split.
 See [benchmarks](https://github.com/rajveer43/CogniLens/blob/main/docs/benchmarks.md).
 
+The [leaderboard](https://rajveer43.github.io/CogniLens/leaderboard/) lists results for models and lenses. Scores are
+recomputed from raw outputs, and only submissions in the
+[official format](https://github.com/rajveer43/CogniLens/blob/main/docs/leaderboard.md) are accepted.
+
 ## Models and hardware
 
 Tests cover tiny versions of Qwen3, Llama, Mistral, Gemma 2, Gemma 3, Phi, Phi-3, GPT-NeoX and GPT-2. Other decoder-only

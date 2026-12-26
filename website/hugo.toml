@@ -25,9 +25,13 @@ enableRobotsTXT = true
   pageRef = "/cognibench"
   weight = 2
 [[menus.main]]
+  name = "Leaderboard"
+  pageRef = "/leaderboard"
+  weight = 3
+[[menus.main]]
   name = "Research"
   pageRef = "/research"
-  weight = 3
+  weight = 4
 
 # The logo files live once, in assets/logo at the top of the repository.
 [[module.mounts]]
@@ -36,3 +40,10 @@ enableRobotsTXT = true
 [[module.mounts]]
   source = "static"
   target = "static"
+[[module.mounts]]
+  source = "assets"
+  target = "assets"
+# The page shows a real submission as its example of the format.
+[[module.mounts]]
+  source = "../leaderboard/submissions"
+  target = "assets/submissions"

@@ -38,7 +38,7 @@ path = "src/cognilens/version.py"
 packages = ["src/cognilens"]
 
 [tool.hatch.build.targets.sdist]
-exclude = ["/website", "/assets", "/docs/assets"]
+exclude = ["/website", "/leaderboard", "/assets", "/docs/assets"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

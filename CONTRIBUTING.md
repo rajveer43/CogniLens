@@ -18,3 +18,6 @@ Preview the website with `hugo server --source website`, and the documentation w
 - Do not add a metric that claims to measure consciousness or welfare.
 
 New benchmark templates go through `register_template`; new model loaders through `register_backend`.
+
+To add a leaderboard result, follow `docs/leaderboard.md`. Never edit `website/data/leaderboard.json` by hand. Only
+maintainers edit `leaderboard/reproduced.json`, after running a submission again.

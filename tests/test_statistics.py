@@ -37,3 +37,9 @@ def test_missing_values_are_an_error():
         paired_bootstrap([1, float("nan")], [0, 0])
     with pytest.raises(ValueError, match="equal"):
         paired_permutation([1], [1, 2])
+
+
+def test_stratified_mean_weights_groups_equally():
+    from cognilens.analysis.statistics import stratified_bootstrap_mean
+    out = stratified_bootstrap_mean([[1.0] * 30, [0.0] * 2])
+    assert (out.estimate, out.low, out.high, out.n) == (0.5, 0.5, 0.5, 32)

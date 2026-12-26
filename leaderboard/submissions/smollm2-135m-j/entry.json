@@ -1,0 +1,73 @@
+{
+  "format_version": "1.0",
+  "protocol_version": "1",
+  "track": "lenses",
+  "submission_id": "smollm2-135m-j",
+  "submitted_by": "rajveer43",
+  "date": "2026-12-26",
+  "model": {
+    "name": "HuggingFaceTB/SmolLM2-135M",
+    "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+    "precision": "float32",
+    "quantization": null,
+    "num_layers": 30
+  },
+  "lens": {
+    "name": "j",
+    "layer": 24,
+    "layer_selected_on": "validation",
+    "layer_candidates": [
+      {
+        "layer": 6,
+        "n": 126,
+        "hits": 6,
+        "control_hits": 0
+      },
+      {
+        "layer": 12,
+        "n": 126,
+        "hits": 5,
+        "control_hits": 0
+      },
+      {
+        "layer": 18,
+        "n": 126,
+        "hits": 5,
+        "control_hits": 2
+      },
+      {
+        "layer": 24,
+        "n": 126,
+        "hits": 92,
+        "control_hits": 59
+      }
+    ],
+    "fit_corpus": "WikiText-2 raw, train split: first 12 documents over 700 characters",
+    "fit_corpus_sha256": "248eccf42a948cac7174036472146258ca25282bcc1b3108213cf1a2cfbfcbfe",
+    "fit_documents": 12,
+    "labelled_prompts": null,
+    "config": {
+      "target_layer": -1,
+      "skip_first": 16,
+      "max_length": 128,
+      "rows_per_pass": 48,
+      "mode": "exact",
+      "rank": 64,
+      "seed": 0
+    }
+  },
+  "dataset": {
+    "name": "cognibench",
+    "seed": 42,
+    "split": "test",
+    "fingerprint": "437d04e5e882293ae23f8b5cd96553c901889c8905e6482f12de7237735cb2d0"
+  },
+  "software": {
+    "cognilens": "0.1.0",
+    "torch": "2.16.0",
+    "transformers": "5.27.1"
+  },
+  "hardware": "mps",
+  "code_url": null,
+  "notes": ""
+}

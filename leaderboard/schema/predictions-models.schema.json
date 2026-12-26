@@ -1,0 +1,72 @@
+{
+  "additionalProperties": false,
+  "description": "One line of ``predictions.jsonl`` in the models track.",
+  "properties": {
+    "example": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Example",
+      "type": "string"
+    },
+    "scorable": {
+      "description": "False if the first answer token cannot tell the two answers apart",
+      "title": "Scorable",
+      "type": "boolean"
+    },
+    "answer_ids": {
+      "description": "Tokens accepted as the answer: as written, in lowercase or capitalised",
+      "items": {
+        "type": "integer"
+      },
+      "maxItems": 3,
+      "title": "Answer Ids",
+      "type": "array"
+    },
+    "top_token": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Top Token"
+    },
+    "answer_logprob": {
+      "anyOf": [
+        {
+          "maximum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Answer Logprob"
+    },
+    "confidence": {
+      "anyOf": [
+        {
+          "maximum": 1.0001,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Confidence"
+    }
+  },
+  "required": [
+    "example",
+    "scorable",
+    "answer_ids",
+    "top_token",
+    "answer_logprob",
+    "confidence"
+  ],
+  "title": "ModelPrediction",
+  "type": "object"
+}

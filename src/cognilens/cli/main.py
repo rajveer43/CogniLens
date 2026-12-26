@@ -18,7 +18,8 @@ def _load_model(args) -> Any:
     from cognilens import CogniModel
 
     print(f"Loading {args.model} ...", file=sys.stderr)
-    return CogniModel.from_pretrained(args.model, backend=args.backend, torch_dtype=args.precision)
+    return CogniModel.from_pretrained(args.model, backend=args.backend, torch_dtype=args.precision,
+                                      revision=getattr(args, "revision", None))
 
 
 def _read_texts(path: str) -> list[str]:
@@ -146,6 +147,38 @@ def report_generate(args) -> None:
     print(f"Wrote {ExperimentResults.load(args.directory).generate_report().export(output)}")
 
 
+def leaderboard_run(args) -> None:
+    from cognilens.leaderboard import run_lenses, run_models
+
+    if args.track == "lenses" and not args.lens:
+        raise ValueError("The lenses track needs --lens.")
+    if args.track == "models" and (args.lens or args.checkpoint or args.fit_corpus):
+        raise ValueError("--lens, --checkpoint and --fit-corpus belong to the lenses track.")
+    model = _load_model(args)
+    if args.track == "models":
+        path = run_models(model, args.output, args.submitted_by, args.notes)
+    else:
+        path = run_lenses(model, args.lens, args.output, args.submitted_by, args.checkpoint, args.fit_corpus,
+                          args.notes)
+    print(f"Wrote a valid submission to {path}")
+
+
+def leaderboard_validate(args) -> None:
+    from cognilens.leaderboard import load_submission
+
+    for directory in args.directories:
+        entry = load_submission(directory).entry
+        print(f"{entry.submission_id}: valid ({entry.track} track)")
+
+
+def leaderboard_build(args) -> None:
+    from cognilens.leaderboard import build
+
+    board = build(args.root, args.output)
+    count = len(board["models"]) + sum(len(g["rows"]) for g in board["lenses"])
+    print(f"Scored {count} submissions into {args.output}")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="cognilens", description="Exploring the Hidden Mechanics of Intelligence.")
     parser.add_argument("--version", action="version", version=f"cognilens {__version__}")
@@ -205,6 +238,26 @@ def build_parser() -> argparse.ArgumentParser:
     p = actions.add_parser("resume", help="continue an interrupted run")
     p.add_argument("directory")
     p.set_defaults(run=experiment_resume)
+
+    actions = group("leaderboard", "create and check leaderboard submissions")
+    p = actions.add_parser("run", help="run the protocol and write a submission folder")
+    with_model(p)
+    p.add_argument("--track", required=True, choices=["models", "lenses"])
+    p.add_argument("--output", required=True, help="new folder; its name becomes the submission id")
+    p.add_argument("--submitted-by", required=True, metavar="GITHUB_USERNAME")
+    p.add_argument("--revision", help="model commit, branch or tag")
+    p.add_argument("--lens", choices=LENS_NAMES)
+    p.add_argument("--checkpoint", help="fitted lens (.safetensors)")
+    p.add_argument("--fit-corpus", help="describe the text the lens was fitted on")
+    p.add_argument("--notes", default="")
+    p.set_defaults(run=leaderboard_run)
+    p = actions.add_parser("validate", help="check submission folders")
+    p.add_argument("directories", nargs="+")
+    p.set_defaults(run=leaderboard_validate)
+    p = actions.add_parser("build", help="recompute every score for the website")
+    p.add_argument("--root", default="leaderboard")
+    p.add_argument("--output", default="website/data/leaderboard.json")
+    p.set_defaults(run=leaderboard_build)
 
     p = group("report", "create reports").add_parser("generate", help="rebuild the report of a finished run")
     p.add_argument("directory")

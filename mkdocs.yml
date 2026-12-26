@@ -70,6 +70,7 @@ nav:
       - Lens methods: lens_methods.md
       - Causal interventions: causal_interventions.md
       - Benchmarks: benchmarks.md
+      - Leaderboard: leaderboard.md
       - Comparative studies: comparative_studies.md
       - Model support: model_support.md
   - Scientific limitations: scientific_limitations.md

@@ -14,9 +14,13 @@
 
 - Each split has its own wordings (template-level holdout), which also serve as the paraphrases.
 - Every example has a counterpart with a different answer, for patching, and a control concept, for readouts.
-- Yes/no tasks are balanced, so answering one way scores about half.
+- Yes/no tasks are balanced within each split, so answering one way scores half.
+- `ComparativeExperiment` counts only the answer exactly as written, so " No" is not " no". The leaderboard ignores
+  capital letters.
 - `human_validated` is `False` on generated items. Load checked items with `from_jsonl` and select them with
   `filter(validated=True)`.
 - Add tasks with `register_template`. Export with `to_jsonl` and `to_csv`.
 
 Accuracy is a statement about these prompts. It does not measure a workspace, metacognitive access or consciousness.
+
+Published results and the submission format are on the [leaderboard](leaderboard.md) page.

@@ -1,0 +1,360 @@
+{
+  "$defs": {
+    "DatasetInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "const": "cognibench",
+          "title": "Name",
+          "type": "string"
+        },
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "split": {
+          "const": "test",
+          "title": "Split",
+          "type": "string"
+        },
+        "fingerprint": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "seed",
+        "split",
+        "fingerprint"
+      ],
+      "title": "DatasetInfo",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "LayerCandidate": {
+      "additionalProperties": false,
+      "description": "Validation counts for one candidate layer, so the choice of layer can be checked.",
+      "properties": {
+        "layer": {
+          "minimum": 0,
+          "title": "Layer",
+          "type": "integer"
+        },
+        "n": {
+          "minimum": 1,
+          "title": "N",
+          "type": "integer"
+        },
+        "hits": {
+          "minimum": 0,
+          "title": "Hits",
+          "type": "integer"
+        },
+        "control_hits": {
+          "minimum": 0,
+          "title": "Control Hits",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "layer",
+        "n",
+        "hits",
+        "control_hits"
+      ],
+      "title": "LayerCandidate",
+      "type": "object"
+    },
+    "LensInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "enum": [
+            "logit",
+            "j",
+            "jpp",
+            "r",
+            "template",
+            "oracle"
+          ],
+          "title": "Name",
+          "type": "string"
+        },
+        "layer": {
+          "minimum": 0,
+          "title": "Layer",
+          "type": "integer"
+        },
+        "layer_selected_on": {
+          "const": "validation",
+          "title": "Layer Selected On",
+          "type": "string"
+        },
+        "layer_candidates": {
+          "items": {
+            "$ref": "#/$defs/LayerCandidate"
+          },
+          "minItems": 1,
+          "title": "Layer Candidates",
+          "type": "array"
+        },
+        "fit_corpus": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Null only for the Logit Lens, which is not fitted",
+          "title": "Fit Corpus"
+        },
+        "fit_corpus_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fit Corpus Sha256"
+        },
+        "fit_documents": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fit Documents"
+        },
+        "labelled_prompts": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "J++ only",
+          "title": "Labelled Prompts"
+        },
+        "config": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Config",
+          "type": "object"
+        }
+      },
+      "required": [
+        "name",
+        "layer",
+        "layer_selected_on",
+        "layer_candidates",
+        "fit_corpus",
+        "fit_corpus_sha256",
+        "fit_documents",
+        "labelled_prompts",
+        "config"
+      ],
+      "title": "LensInfo",
+      "type": "object"
+    },
+    "ModelInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Hugging Face name",
+          "pattern": "^[\\w.-]+/[\\w.-]+$",
+          "title": "Name",
+          "type": "string"
+        },
+        "revision": {
+          "description": "Full commit hash",
+          "pattern": "^[0-9a-f]{40}$",
+          "title": "Revision",
+          "type": "string"
+        },
+        "precision": {
+          "enum": [
+            "float16",
+            "bfloat16",
+            "float32"
+          ],
+          "title": "Precision",
+          "type": "string"
+        },
+        "quantization": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Quantization"
+        },
+        "num_layers": {
+          "minimum": 2,
+          "title": "Num Layers",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "revision",
+        "precision",
+        "quantization",
+        "num_layers"
+      ],
+      "title": "ModelInfo",
+      "type": "object"
+    },
+    "SoftwareInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "cognilens": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Cognilens",
+          "type": "string"
+        },
+        "torch": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Torch",
+          "type": "string"
+        },
+        "transformers": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Transformers",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cognilens",
+        "torch",
+        "transformers"
+      ],
+      "title": "SoftwareInfo",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "``entry.json``",
+  "properties": {
+    "format_version": {
+      "const": "1.0",
+      "title": "Format Version",
+      "type": "string"
+    },
+    "protocol_version": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Protocol Version",
+      "type": "string"
+    },
+    "track": {
+      "enum": [
+        "models",
+        "lenses"
+      ],
+      "title": "Track",
+      "type": "string"
+    },
+    "submission_id": {
+      "description": "Also the folder name",
+      "pattern": "^[a-z0-9][a-z0-9.-]{2,79}$",
+      "title": "Submission Id",
+      "type": "string"
+    },
+    "submitted_by": {
+      "description": "GitHub username",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,38}$",
+      "title": "Submitted By",
+      "type": "string"
+    },
+    "date": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "title": "Date",
+      "type": "string"
+    },
+    "model": {
+      "$ref": "#/$defs/ModelInfo"
+    },
+    "lens": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LensInfo"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "dataset": {
+      "$ref": "#/$defs/DatasetInfo"
+    },
+    "software": {
+      "$ref": "#/$defs/SoftwareInfo"
+    },
+    "hardware": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Hardware",
+      "type": "string"
+    },
+    "code_url": {
+      "anyOf": [
+        {
+          "maxLength": 300,
+          "pattern": "^https://[^\\s\\\"'<>]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Code Url"
+    },
+    "notes": {
+      "maxLength": 500,
+      "title": "Notes",
+      "type": "string"
+    }
+  },
+  "required": [
+    "format_version",
+    "protocol_version",
+    "track",
+    "submission_id",
+    "submitted_by",
+    "date",
+    "model",
+    "lens",
+    "dataset",
+    "software",
+    "hardware",
+    "code_url",
+    "notes"
+  ],
+  "title": "Entry",
+  "type": "object"
+}

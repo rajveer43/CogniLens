@@ -35,6 +35,17 @@ def bootstrap_mean(values: Sequence[float], samples: int = 2000, confidence: flo
     return Interval(float(values.mean()), *map(float, np.quantile(means, [tail, 1 - tail])), len(values), confidence)
 
 
+def stratified_bootstrap_mean(groups: Sequence[Sequence[float]], samples: int = 2000, confidence: float = 0.95,
+                              seed: int = 0) -> Interval:
+    """Mean of the group means, resampling within each group so every group keeps equal weight."""
+    groups = [_paired(g, np.zeros(len(g))) for g in groups]
+    rng = np.random.default_rng(seed)
+    means = np.mean([[rng.choice(g, len(g)).mean() for _ in range(samples)] for g in groups], axis=0)
+    tail = (1 - confidence) / 2
+    return Interval(float(np.mean([g.mean() for g in groups])), *map(float, np.quantile(means, [tail, 1 - tail])),
+                    sum(map(len, groups)), confidence)
+
+
 def paired_bootstrap(a, b, samples: int = 2000, confidence: float = 0.95, seed: int = 0) -> Interval:
     """Percentile interval for ``mean(a - b)``."""
     return bootstrap_mean(_paired(a, b), samples, confidence, seed)

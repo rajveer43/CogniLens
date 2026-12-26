@@ -39,4 +39,4 @@ This page lists the entry points. [API details](api_details.md) has the signatur
 ## Command line
 
 `cognilens model inspect`, `benchmark generate`, `lens fit`, `analyze`, `experiment run`, `experiment resume`,
-`report generate`. Add `--help` to any of them, or `--debug` before the command for a traceback.
+`report generate`, `leaderboard run`, `leaderboard validate`, `leaderboard build`. Add `--help` to any of them, or `--debug` before the command for a traceback.

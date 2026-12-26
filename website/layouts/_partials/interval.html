@@ -1,0 +1,2 @@
+{{- /* An estimate with its 95% interval. Null means not measured, and is never shown as zero. */ -}}
+{{ with .value }}{{ if $.nats }}{{ printf "%.2f" .estimate }}<small>{{ printf "%.2f to %.2f" .low .high }}</small>{{ else }}{{ printf "%.0f" (mul .estimate 100.0) }}{{ if not $.points }}%{{ end }}<small>{{ printf "%.0f to %.0f" (mul .low 100.0) (mul .high 100.0) }}</small>{{ end }}{{ if $.n }}<small>n = {{ .n }}</small>{{ end }}{{ else }}<span class="none">Not measured</span>{{ end }}

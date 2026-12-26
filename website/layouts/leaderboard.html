@@ -1,0 +1,54 @@
+{{ define "main" }}{{ $b := hugo.Data.leaderboard }}{{ $names := dict "logit" "Logit Lens" "j" "J-Lens" "jpp" "J++ Lens" "r" "R-Lens" "template" "Template Lens" "oracle" "Oracle Lens" }}
+{{ $families := slice "information_integration" "flexible_generalization" "working_memory" "global_availability" "selective_attention" "metacognition" }}
+<div class="prose"><h1>{{ .Title }}</h1>{{ .Content }}</div>
+
+<section>
+<h2 id="models">Models</h2>
+<p class="intro">How often the model's single most likely next token is the right answer. Capital letters do not matter, but anything else, such as punctuation before the answer, counts as wrong.</p>
+{{ with $b.models }}<div class="scroll" role="region" aria-labelledby="models" tabindex="0"><table class="board">
+<thead><tr><th scope="col">Model</th><th scope="col">Mean of six</th>{{ range $families }}<th scope="col">{{ humanize . }}</th>{{ end }}<th scope="col">Automatic control</th><th scope="col">Status</th></tr></thead>
+<tbody>{{ range . }}<tr><th scope="row"><a href="https://huggingface.co/{{ .model }}/tree/{{ .revision }}">{{ path.Base .model }}</a><small>{{ .precision }}{{ with .quantization }}, {{ . }}{{ end }}</small>{{ if .unscorable }}<small>{{ .unscorable }} not scorable</small>{{ end }}</th>
+<td class="main">{{ partial "interval.html" (dict "value" .mean_accuracy "n" true) }}</td>{{ $f := .families }}{{ range $families }}<td>{{ partial "interval.html" (dict "value" (index $f .) "n" true) }}</td>{{ end }}<td>{{ partial "interval.html" (dict "value" .automatic_control "n" true) }}</td>{{ partial "submission.html" . }}</tr>{{ end }}</tbody>
+</table></div>{{ else }}<p>No results yet.</p>{{ end }}
+<p class="note">Sorted by the mean of the six task families. The automatic control needs no integration and is not part of the mean.</p>
+</section>
+
+<section>
+<h2 id="lenses">Lenses</h2>
+<p class="intro">How often a lens lists the right concept in its top ten, compared with an equally plausible wrong one. Lenses are only compared within the same model.</p>
+{{ range $i, $g := $b.lenses }}<h3 id="lenses-{{ $i }}">{{ path.Base .model }}</h3><div class="scroll" role="region" aria-labelledby="lenses-{{ $i }}" tabindex="0"><table class="board">
+<thead><tr><th scope="col">Lens</th><th scope="col">Difference, in points</th><th scope="col">Right concept</th><th scope="col">Wrong concept</th><th scope="col">Extra damage, in nats</th><th scope="col">Fitted on</th><th scope="col">Status</th></tr></thead>
+<tbody>{{ range .rows }}<tr><th scope="row">{{ index $names .lens }}<small>layer {{ .layer }}, {{ .precision }}</small>{{ if .not_representable }}<small>{{ .not_representable }} concepts not representable</small>{{ end }}</th>
+<td class="main">{{ partial "interval.html" (dict "value" .margin "n" true "points" true) }}</td><td>{{ partial "interval.html" (dict "value" .recall) }}</td><td>{{ if ne .control_recall nil }}{{ printf "%.0f%%" (mul .control_recall 100.0) }}{{ else }}<span class="none">Not measured</span>{{ end }}</td>
+<td>{{ partial "interval.html" (dict "value" .excess_damage "nats" true "n" true) }}{{ if ne .p_holm nil }}<small>{{ if lt .p_holm 0.001 }}p &lt; 0.001{{ else }}p = {{ printf "%.3f" .p_holm }}{{ end }}</small>{{ end }}</td>
+<td class="wide">{{ with .fit_corpus }}{{ . }}{{ else }}Needs no fitting{{ end }}{{ with .labelled_prompts }}<small>and {{ . }} labelled prompts</small>{{ end }}</td>{{ partial "submission.html" . }}</tr>{{ end }}</tbody>
+</table></div>{{ else }}<p>No results yet.</p>{{ end }}
+<p class="note">Sorted by the difference between right and wrong concepts, in percentage points. Extra damage is how much more the answer suffers when the concept's direction is removed than after a random change of the same size. Below zero, the random change hurt more. The p-values are corrected for the number of lenses in the table.</p>
+</section>
+
+<section class="reading"><h2>How to read these tables</h2>
+<ul><li>Small numbers are 95% intervals. Where they overlap, the order may not mean anything. An interval of 100 to 100 does not mean certainty: it only means every answer was the same.</li>
+<li><b>Self-reported</b> means the submitter ran it. <b>Reproduced</b> means a maintainer ran it again and got matching results.</li>
+<li>Validation checks the format and the arithmetic. It cannot prove that raw outputs are honest.</li>
+<li>The prompts are synthetic, public and not validated by people, so a model may have seen them.</li>
+<li>No score here measures consciousness, awareness or feelings.</li></ul></section>
+
+<section class="reading"><h2 id="submit">Submit a result</h2>
+<p>Only this format is accepted. The command below writes it for you.</p>
+<ol class="steps">
+<li>Fork the repository, clone your fork and install it with <code>pip install -e .</code></li>
+<li>Run the protocol from the repository folder. Use a new folder name, in lowercase. It becomes the submission ID.
+{{ partial "copy.html" (dict "id" "run-model" "text" "cognilens leaderboard run --track models --model ORG/MODEL --submitted-by GITHUB_USERNAME --output leaderboard/submissions/SUBMISSION_ID") }}
+For a lens, fit it first, then run:
+{{ partial "copy.html" (dict "id" "run-lens" "text" "cognilens leaderboard run --track lenses --model ORG/MODEL --lens j --checkpoint LENS_FILE --fit-corpus \"DESCRIBE YOUR TEXT\" --submitted-by GITHUB_USERNAME --output leaderboard/submissions/SUBMISSION_ID") }}</li>
+<li>Check it and rebuild the table.
+{{ partial "copy.html" (dict "id" "check" "text" "cognilens leaderboard validate leaderboard/submissions/SUBMISSION_ID && cognilens leaderboard build") }}</li>
+<li>Open a <a href="{{ site.Params.repo }}/compare?template=leaderboard.md">pull request</a>. GitHub validates it again.</li>
+</ol>
+<h3>The format</h3>
+<p>One folder with exactly two files. Unknown fields are refused. Fit lenses only on text that is not from CogniBench.</p>
+{{ with resources.Get "submissions/smollm2-135m-j/entry.json" }}<div class="file"><p><code>entry.json</code> describes the run. This is a real one. <button type="button" data-copy="entry">Copy</button></p><pre tabindex="0"><code id="entry">{{ .Content }}</code></pre></div>{{ end }}
+<p>In the models track, <code>lens</code> is <code>null</code>.</p>
+{{ with resources.Get "submissions/smollm2-135m/predictions.jsonl" }}<div class="file"><p><code>predictions.jsonl</code> has one line for each of the 125 test examples. The first line of a models submission:</p><pre tabindex="0"><code>{{ index (split .Content "\n") 0 }}</code></pre></div>{{ end }}
+<p>Anything not measured is <code>null</code>, never zero. The <a href="{{ site.Params.docs }}leaderboard/">leaderboard documentation</a> lists every field and rule.</p>
+</section>{{ end }}
