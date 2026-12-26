@@ -10,7 +10,7 @@ from cognilens.benchmarks.integration import COLORS, OBJECTS
 
 
 def yes_no(wording: str, difficulty: str):
-    """Half the examples are true and half are false, so always answering one way scores 50%."""
+    """True and false versions of one wording. ``CogniBench.create`` keeps the two answers balanced."""
     def make(rng):
         x, y = rng.sample(OBJECTS, 2)
         c, d = rng.sample(COLORS, 2)

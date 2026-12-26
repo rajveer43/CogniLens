@@ -31,7 +31,10 @@ def test_counterparts_change_the_answer(bench):
 
 def test_yes_no_items_are_not_one_sided(bench):
     answers = [e.expected_answer for e in bench.filter(task="metacognition")]
-    assert 0.3 < answers.count("yes") / len(answers) < 0.7
+    assert answers.count("yes") * 2 == len(answers)
+    for split in ("train", "validation", "test"):
+        kept = [e.expected_answer for e in bench.filter(split=split, task="metacognition")]
+        assert kept.count("yes") == kept.count("no") == 10
 
 
 def test_seeded_and_exported(bench, tmp_path):

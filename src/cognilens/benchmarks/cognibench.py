@@ -49,12 +49,18 @@ class CogniBench(Benchmark):
         for template in (t for t in _TEMPLATES if t.task in wanted):
             rng = random.Random(f"{seed}/{template.task}/{template.name}")
             seen: set[str] = set()
+            answers = {"yes": 0, "no": 0}
             for _ in range(per_template * 20):
                 if len(seen) == per_template:
                     break
                 fields = template.make(rng)
                 if fields["prompt"] in seen:
                     continue
+                answer = fields["expected_answer"]
+                if answer in answers:  # keep yes/no items half and half in every split
+                    if answers[answer] >= (per_template + 1) // 2:
+                        continue
+                    answers[answer] += 1
                 seen.add(fields["prompt"])
                 fields.setdefault("control_concept", fields["counterpart_answer"])
                 examples.append(BenchmarkExample(
