@@ -1,0 +1,8 @@
+CogniLens
+Licensed under the Apache License, Version 2.0.
+
+The J-Lens estimator follows the reference implementation in anthropics/jacobian-lens
+(Copyright 2026 Anthropic PBC, Apache-2.0). The J++ Lens procedure (activation routing, expert
+Jacobians, weight search) follows safety-research/jpp_lens (Copyright 2026 Kola Ayonrinde,
+Apache-2.0). The LRP rules follow the R-Lens of Camila Blank and Agam Bhatia, as adapted there,
+and RelP (arXiv:2508.21258).

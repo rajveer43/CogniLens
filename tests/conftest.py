@@ -43,3 +43,24 @@ def qwen():
 @pytest.fixture
 def ids():
     return torch.randint(3, 64, (2, 12), generator=torch.Generator().manual_seed(1))
+
+
+@pytest.fixture(scope="session")
+def word_model():
+    """A tiny Qwen3 with a word-level tokenizer that covers WorkspaceBench."""
+    from tokenizers import Tokenizer, models, pre_tokenizers
+
+    from cognilens import WorkspaceBench
+    split = pre_tokenizers.Sequence([pre_tokenizers.WhitespaceSplit(), pre_tokenizers.Punctuation()])
+    texts = [t for e in WorkspaceBench.create(seed=42)
+             for t in (e.prompt, e.counterpart_prompt, e.expected_answer, e.counterpart_answer)]
+    words = sorted({w for t in texts for w, _ in split.pre_tokenize_str(t)})
+    vocab = {w: i for i, w in enumerate(["<pad>", "<s>", "</s>", "<unk>", *words])}
+    raw = Tokenizer(models.WordLevel(vocab, unk_token="<unk>"))
+    raw.pre_tokenizer = split
+    tokenizer = tf.PreTrainedTokenizerFast(tokenizer_object=raw, pad_token="<pad>", bos_token="<s>",
+                                           eos_token="</s>", unk_token="<unk>")
+    torch.manual_seed(0)
+    config = tf.Qwen3Config(**{**SMALL, "vocab_size": len(vocab)}, **KV, **HEAD)
+    model = tf.AutoModelForCausalLM.from_config(config, attn_implementation="eager").float()
+    return CogniModel(model, tokenizer, name="tiny-words")
