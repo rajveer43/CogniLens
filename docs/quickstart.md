@@ -1,10 +1,12 @@
 # Quickstart
 
-This example downloads SmolLM2-135M, a small model that runs on a laptop. Run it from a clone of the repository:
+This example downloads SmolLM2-135M, a small language model. It needs internet access for the initial download. From the repository root, run
 
 ```bash
 python examples/quickstart.py
 ```
+
+The following is the script from `examples/quickstart.py`. Run it as a file because it reads `corpus.txt` relative to the script.
 
 ```python title="examples/quickstart.py"
 from pathlib import Path
@@ -24,24 +26,16 @@ for layer, readouts in result.layers.items():
         print(layer, name, readout.labels[0][0])
 ```
 
-It prints the five strongest tokens for each layer and lens:
+The script prints the five highest-ranked tokens for each layer and lens. A token is a piece of text the model processes. The exact readout can vary with the model revision and environment.
 
-```text
-18 logit ['.', ',', ' ', '\xa0', ' (']
-18 j [' metropolitan', ' smog', ' internationally', ' formaldehyde', ' dysplasia']
-24 logit [',', '\xa0', ' the', ' ', '.']
-24 j [' Paris', ' France', ' Montreal', ' Brussels', ' Quebec']
-```
+The **Logit Lens** reads the activation using the model's output mapping and needs no fitting. The **J-Lens** first learns a mapping from example text. Two short documents make this demonstration manageable, but they are too few for a research-quality fit.
 
-- The **Logit Lens** needs no fitting. Here it mostly shows punctuation, because this layer does not yet use the output
-  layer's basis.
-- The **J-Lens** shows place names at layer 24. At layer 18 it does not, and with only two fitting documents that is not
-  surprising. Use many more for real work.
+In the script, `positions=[-1]` selects the last token. `layers=[18, 24]` selects the decoder blocks to inspect. Layer numbers start at 0.
 
-This is one prompt. It shows how the tool works, not how good either lens is.
+This example demonstrates the API on one prompt. For an evaluation, use separate fitting and test text and compare results across many prompts.
 
 ## Next steps
 
 - Choose a lens in [Lens methods](lens_methods.md).
-- Test whether a concept matters with [Causal interventions](causal_interventions.md).
-- Read the [Scientific limitations](scientific_limitations.md) before drawing conclusions.
+- Test whether a direction matters with [Causal interventions](causal_interventions.md).
+- Read [Scientific limitations](scientific_limitations.md) before drawing conclusions.

@@ -9,6 +9,8 @@ No score measures consciousness, awareness, feelings or welfare.
 
 ## Protocol 1
 
+A protocol defines the dataset and scoring rules so submissions can be compared consistently.
+
 - The dataset is `CogniBench.create(seed=42)`. Its fingerprint is checked.
 - Results use all 125 examples of the `test` split.
 - A model's answer is its single most likely next token. Capital letters do not matter.
@@ -29,13 +31,15 @@ Changing the prompts or the scoring needs a new protocol version and a new table
 | Lenses | Difference | Target minus control recall@10, used for sorting |
 | Lenses | Extra damage | Drop in answer log-probability from ablation, minus the norm-matched control |
 
-Intervals are 95% bootstrap intervals. P-values use a paired permutation test with Holm correction across the lenses in
+A bootstrap interval estimates uncertainty by resampling the examples. The intervals here use a 95% confidence level. P-values use a paired permutation test with Holm correction across the lenses in
 one table, so they can change when a lens is added. Extra damage uses only the examples where the model's
 most likely token is the answer exactly as written.
 
 An interval of 100 to 100 does not mean certainty. A bootstrap cannot show uncertainty when every answer is the same.
 
 ## Submit a result
+
+Choose a track and replace the uppercase placeholders with your own values. The lens track also needs a fitted checkpoint and a description of its fitting text.
 
 ```bash
 cognilens leaderboard run --track models --model ORG/MODEL \
@@ -78,7 +82,7 @@ One line per test example. Anything not measured is `null`, never zero.
 | Models | `example`, `scorable`, `answer_ids`, `top_token`, `answer_logprob`, `confidence` |
 | Lenses | `example`, `representable`, `labels` (top 10), `model_correct`, `ablation` (`damage`, `kl` and `correct` for the ablation and each control) |
 
-There is no score field. Scores are recomputed from these lines. JSON Schemas are in
+Scores are calculated from the predictions. There is no score field. Scores are recomputed from these lines. JSON Schemas are in
 [leaderboard/schema](https://github.com/rajveer43/CogniLens/tree/main/leaderboard/schema).
 
 ## Status

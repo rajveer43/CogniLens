@@ -1,8 +1,10 @@
 # API overview
 
-This page lists the entry points. [API details](api_details.md) has the signatures and docstrings.
+Use this page to find the main Python classes and commands. [API details](api_details.md) provides signatures and docstrings. If you are new to the package, start with the [quickstart](quickstart.md).
 
 ## Models
+
+`CogniModel` wraps a language model and provides access to its layers and outputs.
 
 - `CogniModel.from_pretrained(name, backend="transformers", torch_dtype=..., device_map=..., load_in_4bit=...)`
 - `CogniModel(hf_model, tokenizer)` wraps a model you already loaded
@@ -12,10 +14,14 @@ This page lists the entry points. [API details](api_details.md) has the signatur
 
 ## Activations
 
+Use activation collection to save intermediate model values in batches.
+
 - `collect_activations(model, texts, layers, batch_size, cache_dir)` yields an `ActivationCache` per batch
 - `cognilens.utils.memory`: `available_bytes`, `activation_bytes`, `batch_size_for`
 
 ## Lenses
+
+`LensSuite` coordinates fitting and reading multiple lenses. A checkpoint stores a fitted lens for later use.
 
 - `LensSuite(model, lenses, configs)`: `fit`, `status`, `analyze`, `suite["j"]`
 - Every lens: `fit`, `read`, `directions`, `concept_direction`, `save`, `load`, `is_fitted`, `fitted_layers`, `fit_info`
@@ -25,10 +31,14 @@ This page lists the entry points. [API details](api_details.md) has the signatur
 
 ## Interventions
 
+Interventions edit activations and measure changes in the model output.
+
 - `CausalIntervention(model).run(prompt, answer_id, edits, positions=...)`
 - `ablate`, `patch`, `inject`, `norm_matched`, `random_ablation`, `sham`, `restoration_experiment`, `recovery_ratio`
 
 ## Benchmarks and experiments
+
+CogniBench supplies evaluation prompts. Comparative experiments coordinate evaluation and reporting.
 
 - `CogniBench.create`, `.filter`, `.to_jsonl`, `.to_csv`, `.from_jsonl`; `register_template`
 - `ComparativeExperiment(model, lenses, benchmark, interventions, output_dir, analysis).run(...)`

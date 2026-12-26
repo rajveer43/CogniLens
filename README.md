@@ -6,6 +6,7 @@
 </h1>
 
 <p align="center">
+  <a href="https://doi.org/10.5281/zenodo.25653893"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25653893.svg" alt="DOI"></a>
   <a href="https://pypi.org/project/cognilens/"><img src="https://img.shields.io/pypi/v/cognilens" alt="PyPI version"></a>
   <a href="https://cognilens.readthedocs.io/en/latest/"><img src="https://readthedocs.org/projects/cognilens/badge/?version=latest" alt="Documentation status"></a>
   <a href="https://github.com/rajveer43/CogniLens/actions/workflows/ci.yml"><img src="https://github.com/rajveer43/CogniLens/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
@@ -18,122 +19,123 @@
   <a href="https://cognilens.readthedocs.io/">Documentation</a>
 </p>
 
-CogniLens is an open-source, model-agnostic Python framework for studying the internal representations, information
-flow, and computational mechanisms of AI models through six complementary interpretability lenses.
+CogniLens is an open-source Python framework for exploring how language models represent information as they process text. It offers six **lenses** that turn internal model values into readable tokens or phrases.
 
-It reads what a language model represents at each layer, tests whether those representations matter to its output, and
-compares the methods on the same data with controls and statistics.
+You can compare readouts across layers and test whether changing an internal direction affects the model's answer. A readout alone does not show that the model uses the information.
 
-> CogniLens measures computation. Nothing it reports shows that a model is conscious or has feelings.
-> See [scientific limitations](https://github.com/rajveer43/CogniLens/blob/main/docs/scientific_limitations.md).
+> CogniLens studies model computation. Its results do not establish consciousness or feelings. See [Scientific limitations](docs/scientific_limitations.md).
 
-## Why
+## Get started
 
-Global Workspace Theory holds that information becomes widely available when it enters a shared workspace. Recent work
-([Gurnee et al., 2026](https://transformer-circuits.pub/2026/workspace/index.html)) finds representations in language
-models with some of those functional properties. Several lenses now claim to read them, and they disagree. CogniLens
-runs them side by side and separates what can be *read out* from what the model *uses*.
-
-## Install
+CogniLens requires Python 3.10 or later and PyTorch 2.2 or later. Install from GitHub
 
 ```bash
-pip install cognilens
-pip install -e ".[dev]"          # from a clone
+pip install git+https://github.com/rajveer43/CogniLens
 ```
 
-Extras: `unsloth`, `quantization` (bitsandbytes), `visualization` (Plotly), `dev`, `all`. None is installed by default.
+To run the repository examples or develop locally, clone the repository and install it in editable mode
 
-## Quickstart
+```bash
+git clone https://github.com/rajveer43/CogniLens
+cd CogniLens
+pip install -e ".[dev]"
+python examples/quickstart.py
+```
+
+The quickstart downloads SmolLM2-135M on first use. It compares the Logit Lens and J-Lens on one prompt. The J-Lens needs fitting text, while the Logit Lens works without fitting.
+
+## Read a prompt in Python
+
+From the repository root, this example uses the same short corpus as the quickstart script
 
 ```python
+from pathlib import Path
+
 from cognilens import CogniModel, LensSuite
+from cognilens.lenses.j_lens.config import JLensConfig
 
-model = CogniModel.from_pretrained("Qwen/Qwen3-4B", torch_dtype="float16", device_map="auto")
-suite = LensSuite(model, ["logit", "j"])
-suite.fit(corpus)          # a list of texts; the Logit Lens needs no fitting
-result = suite.analyze("The object is red and is behind the table.", layers=[12, 18, 24], positions=[-1])
-print(result.layers[18]["j"].labels[0][0])
+model = CogniModel.from_pretrained("HuggingFaceTB/SmolLM2-135M", torch_dtype="float32")
+suite = LensSuite(model, ["logit", "j"], configs={"j": JLensConfig(max_length=48, rows_per_pass=48)})
+corpus = Path("examples/corpus.txt").read_text().splitlines()[:2]
+suite.fit(corpus, layers=[18, 24])
+
+result = suite.analyze(
+    "The capital city of the country famous for the Eiffel Tower is",
+    layers=[18, 24],
+    positions=[-1],
+    top_k=5,
+)
+for layer, readouts in result.layers.items():
+    for name, readout in readouts.items():
+        print(layer, name, readout.labels[0][0])
 ```
 
-A lens that has not been fitted raises `NotFittedError`. It never returns placeholder output.
+A token is a piece of text processed by the model. Here, `positions=[-1]` selects the last token. The two fitting documents keep the demonstration small. Use more representative text and separate evaluation prompts for a study.
 
-## The six lenses
+See the [quickstart](docs/quickstart.md) and [tutorials](docs/tutorials.md) for more examples.
 
-| Name | Reads an activation as | Needs | Status of this implementation |
-| --- | --- | --- | --- |
-| `logit` | next tokens, through the model's own unembedding | nothing | exact |
-| `j` | tokens it is disposed to produce, through an averaged Jacobian | text | equal to the authors' estimator in our check |
-| `r` | the same, with relevance propagation for the Jacobian | text | equal to the authors' rules on Qwen3; extensions for other model types |
-| `jpp` | the same, from weighted per-cluster Jacobians | text, labelled prompts | same routing and experts as the authors' code; same search objective up to rounding |
-| `template` | phrases from a fixed vocabulary | contexts per phrase | published formula; bundled vocabulary is only a small example |
-| `oracle` | free-form phrases | text, two fine-tuned model copies | no official code used; `lightweight` mode is an approximation |
+## Choose a lens
 
-The maths, assumptions and costs are in [docs/lens_methods.md](https://github.com/rajveer43/CogniLens/blob/main/docs/lens_methods.md).
+| Lens | What it reads | What fitting needs |
+| --- | --- | --- |
+| Logit (`logit`) | Token scores from the model's own output mapping | Nothing |
+| J (`j`) | Tokens the activation may contribute to producing, using an averaged Jacobian | Text |
+| R (`r`) | Similar token readouts using relevance propagation | Text |
+| J++ (`jpp`) | Readouts from weighted maps for groups of activations | Text and labelled prompts |
+| Template (`template`) | Phrases from a fixed vocabulary | Contexts for each phrase |
+| Oracle (`oracle`) | Free-form phrases | Text and two fine-tuned model copies |
 
-## Causal ablation
+A Jacobian describes how changes in one set of values affect another. The [lens methods guide](docs/lens_methods.md) explains the assumptions, implementation checks and costs of each method.
 
-```python
-from cognilens import CausalIntervention
-from cognilens.interventions import ablate, norm_matched
+## Test an effect
 
-engine = CausalIntervention(model)
-baseline, logits = engine.run(prompt, answer_id)
-ablated, _ = engine.run(prompt, answer_id, {18: ablate(direction)}, baseline_logits=logits)
-control, _ = engine.run(prompt, answer_id, {18: norm_matched(direction, seed=0)}, baseline_logits=logits)
-```
+A causal intervention changes an activation and measures how the model's output responds. Compare the result with a control of similar size to help judge whether the change is specific to the direction you selected.
 
-## Comparative experiment
+See [Causal interventions](docs/causal_interventions.md) for the available edits and controls, and [the ablation example](examples/causal_ablation.py) for a worked example.
 
-```python
-from cognilens import ComparativeExperiment, CogniBench
+## Run a comparative study
 
-experiment = ComparativeExperiment(model, suite, CogniBench.create(seed=42),
-                                   ["ablation", "activation_patching", "restoration"], output_dir="results/run1")
-results = experiment.run()          # run it again after an interruption and it continues
-results.plot("causal_effect", save_path="causal.png")
-results.generate_report().export("report.html")
-```
+CogniBench provides synthetic prompts for six task families and an automatic-processing control. A comparative experiment can evaluate lenses on the same prompts and save results in a directory that supports resuming a run.
 
-From the command line: `cognilens lens fit`, then `cognilens experiment run configs/experiment.yaml`. See
-[comparative studies](https://github.com/rajveer43/CogniLens/blob/main/docs/comparative_studies.md).
+See [Comparative studies](docs/comparative_studies.md) for fitting checkpoints, configuring a run and reading the report. The [benchmark guide](docs/benchmarks.md) explains the tasks and splits. The [leaderboard](docs/leaderboard.md) describes the separate model and lens tracks and how to submit results.
 
-## CogniBench
+## Models, hardware and limitations
 
-A synthetic benchmark of six task families plus automatic-processing controls, with separate wordings for each split.
-See [benchmarks](https://github.com/rajveer43/CogniLens/blob/main/docs/benchmarks.md).
+Tests cover small, randomly initialized versions of Qwen3, Llama, Mistral, Gemma 2, Gemma 3, Phi, Phi-3, GPT-NeoX and GPT-2. CogniLens locates components of other decoder-only models by structure. Use `model.verify()` to check the model's output mapping.
 
-The [leaderboard](https://rajveer43.github.io/CogniLens/leaderboard/) lists results for models and lenses. Scores are
-recomputed from raw outputs, and only submissions in the
-[official format](https://github.com/rajveer43/CogniLens/blob/main/docs/leaderboard.md) are accepted.
+CogniLens can run on CUDA, Apple Silicon or CPU. Jacobian fitting can use substantial memory and compute. The Oracle Lens holds two additional full-precision model copies.
 
-## Models and hardware
+Development runs used SmolLM2-135M. Larger models, CUDA, Unsloth and bitsandbytes loading have not been tested in those runs. The Oracle Lens has not been trained to a useful level here. R and J++ do not support mixture-of-experts blocks.
 
-Tests cover tiny versions of Qwen3, Llama, Mistral, Gemma 2, Gemma 3, Phi, Phi-3, GPT-NeoX and GPT-2. Other decoder-only
-Hugging Face models are discovered by structure and checked by `model.verify()`. See [model support](https://github.com/rajveer43/CogniLens/blob/main/docs/model_support.md).
+See [Model support](docs/model_support.md) and [Scientific limitations](docs/scientific_limitations.md) before choosing a setup or interpreting results.
 
-It runs on CUDA, Apple Silicon and CPU. The Logit Lens costs one forward pass. An exact Jacobian fit costs
-`hidden_size / rows_per_pass` backward passes per document. The Oracle Lens holds two extra fp32 copies of the model.
+## Optional dependencies
 
-As a reference point, SmolLM2-135M on an Apple M4 took about two minutes per lens for J and R, with 12 documents and four
-layers.
+From a local checkout, install an extra with `pip install -e ".[visualization]"`, substituting the extra you need.
 
-## Limitations
+| Extra | Purpose |
+| --- | --- |
+| `quantization` | 4-bit loading with bitsandbytes and accelerate |
+| `unsloth` | Unsloth backend |
+| `visualization` | Interactive plots with Plotly |
+| `dev` | Tests, linting, builds and notebooks |
+| `all` | Quantization, Unsloth and visualization dependencies |
 
-- Development runs used one small pretrained model (SmolLM2-135M). Larger models, CUDA, Unsloth and bitsandbytes
-  loading have not been tested.
-- The Oracle Lens has not been trained to a useful level here. It records a shuffled control and warns when it does no
-  better.
-- Mixture-of-experts models are not supported by the R and J++ lenses, which raise an error.
+## Documentation
+
+- [Documentation home](docs/index.md)
+- [Installation](docs/installation.md)
+- [Frequently asked questions](docs/faq.md)
+- [API overview](docs/api_reference.md)
 
 ## Cite
 
-Cite CogniLens with [CITATION.cff](https://github.com/rajveer43/CogniLens/blob/main/CITATION.cff), and the methods you use:
+Use [CITATION.cff](CITATION.cff) to cite CogniLens. Also cite the methods you use
 
-- J, Template and Oracle lenses: Gurnee et al., *Verbalizable Representations Form a Global Workspace in Language
-  Models*, 2026.
-- J++ Lens: Ayonrinde and Lindsey, *J++ Lens: Jacobian Filtering Enables More Faithful Workspace Lenses*, 2026.
-- R-Lens: Blank and Bhatia, 2026, using RelP (arXiv:2508.21258).
+- J, Template and Oracle lenses — Gurnee et al., *Verbalizable Representations Form a Global Workspace in Language Models*, 2026.
+- J++ Lens — Ayonrinde and Lindsey, *J++ Lens: Jacobian Filtering Enables More Faithful Workspace Lenses*, 2026.
+- R-Lens — Blank and Bhatia, 2026, using RelP (arXiv:2508.21258).
 
 ## Contribute
 
-See [CONTRIBUTING.md](https://github.com/rajveer43/CogniLens/blob/main/CONTRIBUTING.md). Licensed under Apache-2.0; see [NOTICE](https://github.com/rajveer43/CogniLens/blob/main/NOTICE) for the work it builds on.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidance. CogniLens is licensed under Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

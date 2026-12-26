@@ -5,6 +5,7 @@ abstract: "A model-agnostic Python framework for studying the internal represent
 type: software
 license: Apache-2.0
 version: 0.1.0
+doi: 10.5281/zenodo.25653894
 authors:
   - family-names: "Rathod"
     given-names: "Rajveer"

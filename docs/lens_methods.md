@@ -1,7 +1,14 @@
 # Lens methods
 
-Notation: `h_l` is the residual after block `l`, `U(x) = W_U norm(x)` the model's own unembedding, and `d` the hidden
-size. Readouts are correlational. To test whether a direction is used, intervene on it.
+A lens turns internal model values into a readout. Each method makes different assumptions about how to interpret those values. A readout shows an association. Use [causal interventions](causal_interventions.md) to test whether changing a direction affects an answer.
+
+## Terms and notation
+
+- The **residual stream** is the running set of values that decoder blocks update.
+- A **direction** is a vector in that space. An edit can remove or add a component along it.
+- **Unembedding** maps a representation to scores for vocabulary tokens.
+- `h_l` is the residual stream after block `l`. `U(x) = W_U norm(x)` is the model's normalization and unembedding. `d` is the size of the hidden representation.
+- **Fitting** estimates a lens's parameters from example text. Keep evaluation prompts separate from fitting text.
 
 ## Logit Lens
 

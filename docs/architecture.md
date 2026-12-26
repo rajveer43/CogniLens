@@ -1,22 +1,24 @@
 # Architecture
 
+CogniLens separates model loading, activation collection, readouts and experiments. This lets you use a lens on its own or include it in a comparative study.
+
 | Package | Responsibility |
 | --- | --- |
-| `models` | load a model and find its blocks, final norm and head |
-| `activations` | hooks, typed activation caches, chunked collection |
-| `lenses` | one subpackage per method, plus `LensSuite` |
-| `interventions` | residual-stream edits and controls |
-| `benchmarks` | CogniBench, splits, metrics |
-| `experiments` | configuration, manifest, stages |
-| `analysis` | statistics, figures, reports |
-| `storage` | resumable experiment directories |
+| `models` | Loads models and locates decoder blocks, the final normalization and the output head. |
+| `activations` | Captures intermediate values and collects them in batches. |
+| `lenses` | Implements individual lenses and the `LensSuite` coordinator. |
+| `interventions` | Changes activations and runs comparison controls. |
+| `benchmarks` | Provides prompts, data splits and evaluation metrics. |
+| `experiments` | Manages study configuration and stages. |
+| `analysis` | Produces statistics, figures and reports. |
+| `storage` | Organizes resumable experiment directories. |
 
-**Layer convention.** Layer `l` is the residual stream *after* block `l`, counted from 0.
+## Layer numbering
 
-**What the lenses share.** `Lens` defines fitting, reading, directions and checkpoints. J and R share one row
-estimator because R is published as the same estimator on a different backward graph, and J++ averages those rows per
-cluster. The Template and Oracle lenses share only the whitening code.
+Layer `l` means the residual stream **after** decoder block `l`. Numbering starts at 0. The residual stream is the running set of values that blocks read from and write to.
 
-**Changes from the original plan.** `test_suite.py`, `test_statistics.py` and `test_reporting_cli.py` were added. Lens
-checkpoints live in `lenses/base.py` and activation files in `activations/cache.py`, so there are no separate
-`storage/checkpoints.py`, `storage/artifacts.py` or `activations/storage.py` modules.
+## Shared components
+
+The base `Lens` interface covers fitting, reading, directions and checkpoints. J-Lens and R-Lens use a shared estimator with different backward rules. J++ combines maps by cluster. Template and Oracle lenses share whitening code, which adjusts for variation in activation directions.
+
+See the [API overview](api_reference.md) for entry points.

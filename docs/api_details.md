@@ -1,6 +1,6 @@
 # API details
 
-Generated from the docstrings.
+The entries below use the package docstrings to show signatures and parameter details. For a shorter guide to the main entry points, see the [API overview](api_reference.md).
 
 ## Models
 
