@@ -6,4 +6,6 @@ type: software
 license: Apache-2.0
 version: 0.1.0
 authors:
-  - name: "CogniLens contributors"
+  - family-names: "Rathod"
+    given-names: "Rajveer"
+    alias: "rajveer43"
