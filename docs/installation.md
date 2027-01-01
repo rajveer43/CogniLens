@@ -31,6 +31,7 @@ Add an extra to the install command, for example `pip install ".[visualization]"
 | `quantization` | For the 4-bit loader. Installs bitsandbytes and accelerate. |
 | `unsloth` | For the Unsloth backend. |
 | `visualization` | For interactive plots with Plotly. |
+| `vision` | For vision-language models. Installs the image processors' dependencies. |
 | `dev` | For tests, linting, builds and notebook development. |
 
 On Kaggle and Colab, keep the preinstalled PyTorch version where possible. The `device_map="auto"` option needs accelerate. Without a device map, CogniLens tries CUDA, then Apple's MPS, then the CPU.

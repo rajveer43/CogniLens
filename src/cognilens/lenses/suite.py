@@ -37,6 +37,10 @@ class LensSuite:
         self.model = model
         self.lenses: dict[str, Lens] = {}
         for item in lenses:
+            kind = item if isinstance(item, Lens) else get_lens(item)
+            if kind.stream != "decoder":
+                raise ValueError(f"The {kind.name!r} lens reads the {kind.stream} encoder, not decoder residuals, "
+                                 "so it cannot join a LensSuite. Use it on its own.")
             lens = item if isinstance(item, Lens) else get_lens(item)(model, configs.get(item))
             if lens.model is not model:
                 raise ValueError(f"The {lens.name!r} lens was built for another CogniModel.")

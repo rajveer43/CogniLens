@@ -6,6 +6,8 @@ The entries below use the package docstrings to show signatures and parameter de
 
 ::: cognilens.models.base.CogniModel
 
+::: cognilens.models.vision.CogniVisionModel
+
 ## Lenses
 
 ::: cognilens.lenses.suite.LensSuite
@@ -37,3 +39,5 @@ The entries below use the package docstrings to show signatures and parameter de
 ::: cognilens.lenses.template_lens.lens.TemplateLens
 
 ::: cognilens.lenses.oracle_lens.lens.OracleLens
+
+::: cognilens.lenses.v_lens.v_lens.VLens

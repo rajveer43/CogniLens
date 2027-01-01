@@ -21,6 +21,21 @@ The following checks used small, randomly initialized models. They do not establ
 
 `fit_info["relevance"]` lists the modules that used an extension. Set `allow_extensions=False` to refuse them.
 
+## Vision-language models
+
+`CogniVisionModel` adds the vision encoder's blocks to the decoder adapter. It needs the image token id and
+`vision_config.hidden_size` from the config, and finds the block list by structure; name it yourself with
+`overrides={"vision_layers": "..."}`. Decoder lenses also work on inputs that contain images.
+
+| Family | Tested (tiny random model) | Note |
+| --- | --- | --- |
+| Qwen3-VL | yes | All images of an input form one row of vision states |
+| LLaVA (CLIP and Llama) | yes | The class token is dropped; layers after the feature layer have no effect |
+| SmolVLM | yes | Each image tile is a row of vision states |
+| Gemma 3 | yes | |
+
+Video inputs have not been tested. Install the processors' dependencies with the `vision` extra.
+
 ## Quantized models
 
 Quantization stores model weights at lower precision to reduce memory use. Ablation, patching and the Logit Lens only need forward passes. Jacobian fits also need gradients

@@ -28,7 +28,8 @@ class UnsupportedArchitectureError(RuntimeError):
             f"{model_class} is not supported: could not find {'; '.join(missing)}. "
             "CogniLens needs a decoder-only transformer with a list of residual blocks, a final "
             "normalization beside it, input embeddings and a vocabulary head. If the model has them "
-            "under other names, pass overrides={'layers': 'path', 'final_norm': 'path', 'unembedding': 'path'}."
+            "under other names, pass overrides={'layers': 'path', 'final_norm': 'path', 'unembedding': 'path'} "
+            "(vision-language models also take 'vision_layers')."
         )
 
 

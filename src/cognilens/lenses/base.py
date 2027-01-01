@@ -59,6 +59,7 @@ def check_finite(tensor: torch.Tensor, what: str) -> torch.Tensor:
 class Lens(ABC):
     name: ClassVar[str]
     requires_fitting: ClassVar[bool] = True
+    stream: ClassVar[str] = "decoder"  # what ``read`` takes: "decoder" residuals or "vision" encoder states
     config_class: ClassVar[type[LensConfig]] = LensConfig
 
     def __init__(self, model: CogniModel, config: LensConfig | None = None):
@@ -104,12 +105,15 @@ class Lens(ABC):
     def load_state(self, tensors: dict[str, torch.Tensor]) -> None:
         del tensors
 
+    def identity(self) -> dict[str, Any]:
+        """What a checkpoint must match to be loaded."""
+        return {"lens": self.name, "model": self.model.name, "hidden_size": self.model.get_hidden_size(),
+                "num_layers": self.model.get_num_layers()}
+
     def save(self, path: str | Path) -> None:
         if self.requires_fitting and not self.is_fitted:
             raise NotFittedError(f"Refusing to save the {self.name!r} lens: it has not been fitted.")
-        meta = {"lens": self.name, "model": self.model.name, "hidden_size": self.model.get_hidden_size(),
-                "num_layers": self.model.get_num_layers(), "config": self.config.model_dump(mode="json"),
-                "fit_info": self.fit_info}
+        meta = self.identity() | {"config": self.config.model_dump(mode="json"), "fit_info": self.fit_info}
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         tensors = {k: v.detach().cpu().contiguous().clone() for k, v in self.state().items()}
         save_file(tensors, str(path), metadata={"cognilens": json.dumps(meta)})
@@ -118,8 +122,7 @@ class Lens(ABC):
         with safe_open(str(path), framework="pt") as f:
             meta = json.loads((f.metadata() or {}).get("cognilens", "{}"))
             tensors = {k: f.get_tensor(k) for k in f.keys()}
-        expected = {"lens": self.name, "model": self.model.name, "hidden_size": self.model.get_hidden_size(),
-                    "num_layers": self.model.get_num_layers()}
+        expected = self.identity()
         wrong = {k: (meta.get(k), v) for k, v in expected.items() if meta.get(k) != v}
         if wrong:
             raise ValueError(f"{path} does not match this lens and model (found, expected): {wrong}")
