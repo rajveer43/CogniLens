@@ -8,7 +8,7 @@ from typing import Any, Literal
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from cognilens.lenses.registry import LENSES
+from cognilens.lenses.registry import DECODER_LENSES
 
 Intervention = Literal["ablation", "activation_patching", "restoration"]
 
@@ -60,9 +60,9 @@ class ExperimentConfig(_Strict):
     @field_validator("lenses")
     @classmethod
     def _known(cls, names: list[str]) -> list[str]:
-        unknown = [n for n in names if n not in LENSES]
+        unknown = [n for n in names if n not in DECODER_LENSES]
         if unknown or not names or len(set(names)) != len(names):
-            raise ValueError(f"lenses must be distinct names from {sorted(LENSES)}; got {names}")
+            raise ValueError(f"lenses must be distinct names from {sorted(DECODER_LENSES)}; got {names}")
         return names
 
     @classmethod

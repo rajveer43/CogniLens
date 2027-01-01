@@ -2,6 +2,11 @@
 
 This project follows [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- V-Lens (Huang and Wang, 2026): reads concepts from a vision encoder's intermediate layers.
+- `CogniVisionModel` and the `transformers-vision` backend for vision-language models; `vision` extra.
+
 ## 0.1.0
 
 - Architecture discovery and a common adapter for Hugging Face decoder models; optional Unsloth backend.

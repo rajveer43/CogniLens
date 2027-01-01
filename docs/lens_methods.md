@@ -123,3 +123,63 @@ Reading samples phrases, reconstructs them and refits non-negative coefficients.
 - **Cost:** two fp32 model copies and four training stages, for one layer.
 - **Limits:** compare `held_out["explained_variance"]` with `held_out["shuffled_control"]`. If it is not higher, the
   readouts are not informative, and CogniLens warns.
+
+## V-Lens
+
+The vision encoder lens of MC-Lens: Jiahao Huang and Jun Wang,
+[*Probing the "Conscious" Mind: Selective Access and Global Workspace in Vision-Language Models*](https://arxiv.org/abs/2611.26590),
+2026. It builds on the J-Lens: the matrix is an averaged Jacobian, not a trained probe.
+
+$$
+J_l = \frac{1}{N} \sum_{i=1}^{N} \frac{1}{|P_i|} \sum_{p \in P_i} \sum_{q \in Q_i}
+\frac{\partial h^{D}_{L,q}(x_i)}{\partial h^{E}_{l,p}(x_i)}
+$$
+
+$$
+\text{readout} = \mathrm{softmax}(U(J_l (h - \mu_l)))
+$$
+
+`h^E_{l,p}` is patch `p` after vision block `l`, `h^D_{L,q}` is decoder position `q` after the last decoder block, `P_i`
+are the patches of example `i`, and `Q_i` its decoder text positions. `h` is one patch state or the mean over patches.
+
+- **Measures:** words that a state in the vision encoder, before it meets the text, disposes the decoder towards.
+- **Assumes:** one averaged linear map describes the rest of the encoder, the connector and the decoder.
+- **Use:** it reads a different stream from the other six, so it is used on its own, not in a `LensSuite` or a
+  comparative experiment.
+
+```python
+from cognilens import CogniVisionModel
+from cognilens.lenses import VLens, VLensConfig
+
+model = CogniVisionModel.from_pretrained("HuggingFaceTB/SmolVLM-256M-Instruct", torch_dtype="float32")
+lens = VLens(model, VLensConfig(layer_range=(8, 11)))
+lens.fit([{"image": image, "question": "What is this?", "answer": "A dog."}, ...])
+lens.fit_reference([{"image": other}, ...])          # optional reference centring
+states = model.capture_vision({"image": photo})      # {layer: [row, patch, width]}
+per_patch = lens.read(states[11], 11)
+whole_image = lens.read(states[11].mean(1, keepdim=True), 11)
+```
+
+`fit` also accepts the processor's own output, a mapping with `input_ids` and `pixel_values`.
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `k` | 10 | Concepts returned by `read` |
+| `layer_range` | all | First and last vision layer to fit, inclusive |
+| `jacobian_aggregation` | `sum` | Over decoder text positions, as in the paper; `mean` is a CogniLens extension |
+| `skip_first` | 16 | Early decoder positions left out of `Q_i`, as in the J-Lens |
+| `rows_per_pass` | 8 | Jacobian rows per backward pass; lower it to save memory |
+
+- **Reference centring:** image states share a large common part. The authors report that without `fit_reference` the
+  top of the readout fills with words that suit any picture.
+- **Text positions:** every decoder position that is not an image placeholder, padding, among the first `skip_first` or
+  last. This keeps chat-template tokens. The paper's wording can also be read as the question and answer only.
+- **Layers without effect:** some models take image features from an earlier encoder layer (LLaVA's default is the last
+  but one). Later layers are left out, or raise an error if you asked for them.
+- **Class tokens:** they are not patches, so they are neither averaged over nor read.
+- **Checked:** against a brute-force Jacobian and finite differences on tiny random Qwen3-VL, LLaVA, SmolVLM and Gemma 3
+  models, and against finite differences at the last vision layer of SmolVLM-256M. No official code was used, and the
+  paper's results have not been reproduced. On SmolVLM-256M fitted on four drawn shapes, readouts are weak: colour
+  words rank higher when they match the image, but the top words are mostly noise.
+- **Cost:** `d / rows_per_pass` backward passes per example through the whole model, where `d` is the decoder width.
+- **Limits:** single tokens only. One example at a time, and each example needs an image.

@@ -5,11 +5,13 @@ import pytest
 from cognilens import LensSuite, NotFittedError
 from cognilens.lenses import LENSES
 from cognilens.lenses.j_lens.config import JLensConfig
+from cognilens.lenses.registry import DECODER_LENSES
 
 
-def test_all_six_registered_and_unfitted_lenses_refuse(qwen, ids):
-    assert set(LENSES) == {"logit", "j", "jpp", "r", "template", "oracle"}
-    suite = LensSuite(qwen, list(LENSES))
+def test_all_lenses_registered_and_unfitted_lenses_refuse(qwen, ids):
+    assert set(LENSES) == {"logit", "j", "jpp", "r", "template", "oracle", "v"}
+    assert set(DECODER_LENSES) == set(LENSES) - {"v"}
+    suite = LensSuite(qwen, DECODER_LENSES)
     assert [n for n, s in suite.status().items() if s["fitted"]] == ["logit"]
     with pytest.raises(NotFittedError, match="jpp"):
         suite.analyze(ids)

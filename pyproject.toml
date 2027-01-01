@@ -19,8 +19,9 @@ dependencies = [
 unsloth = ["unsloth"]
 quantization = ["bitsandbytes>=0.43", "accelerate>=0.30"]
 visualization = ["plotly>=5.20"]
+vision = ["pillow>=10", "torchvision", "num2words"]
 dev = ["pytest>=8", "pytest-xdist>=3.5", "ruff>=0.5", "build>=1.2", "nbformat>=5", "nbclient>=0.10", "ipykernel>=6"]
-all = ["cognilens[unsloth,quantization,visualization]"]
+all = ["cognilens[unsloth,quantization,visualization,vision]"]
 
 [project.urls]
 Homepage = "https://rajveer43.github.io/CogniLens/"

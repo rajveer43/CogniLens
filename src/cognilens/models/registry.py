@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from cognilens.models.transformers import load_transformers
+from cognilens.models.transformers import load_transformers, load_transformers_vision
 from cognilens.models.unsloth import load_unsloth
 
-_BACKENDS: dict[str, Callable] = {"transformers": load_transformers, "unsloth": load_unsloth}
+_BACKENDS: dict[str, Callable] = {"transformers": load_transformers,
+                                  "transformers-vision": load_transformers_vision, "unsloth": load_unsloth}
 
 
 def register_backend(name: str, loader: Callable) -> None:

@@ -9,8 +9,12 @@ from cognilens.lenses.logit import LogitLens
 from cognilens.lenses.oracle_lens import OracleLens
 from cognilens.lenses.r_lens import RLens
 from cognilens.lenses.template_lens import TemplateLens
+from cognilens.lenses.v_lens import VLens
 
-LENSES: dict[str, type[Lens]] = {c.name: c for c in (LogitLens, JLens, JppLens, RLens, TemplateLens, OracleLens)}
+LENSES: dict[str, type[Lens]] = {c.name: c for c in (LogitLens, JLens, JppLens, RLens, TemplateLens, OracleLens,
+                                                     VLens)}
+# The lenses that read decoder residuals, which LensSuite and the experiments compare.
+DECODER_LENSES = [name for name, c in LENSES.items() if c.stream == "decoder"]
 
 PROVENANCE = {
     "logit": "Published method; exact.",
@@ -21,6 +25,9 @@ PROVENANCE = {
     "template": "Published formula. The passages, vocabulary size and ridge value are not the paper's.",
     "oracle": "No official code was used. mode='full' follows the published stages with unspecified details "
               "chosen by CogniLens; mode='lightweight' is an approximation.",
+    "v": "Published estimator (V-Lens of MC-Lens), written from the paper's text; no official code was used. "
+         "Counting chat-template tokens as text positions is a CogniLens reading; "
+         "jacobian_aggregation='mean' is a CogniLens extension.",
 }
 
 

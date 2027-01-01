@@ -118,8 +118,9 @@ From a local checkout, install an extra with `pip install -e ".[visualization]"`
 | `quantization` | 4-bit loading with bitsandbytes and accelerate |
 | `unsloth` | Unsloth backend |
 | `visualization` | Interactive plots with Plotly |
+| `vision` | Image processors for vision-language models |
 | `dev` | Tests, linting, builds and notebooks |
-| `all` | Quantization, Unsloth and visualization dependencies |
+| `all` | Quantization, Unsloth, visualization and vision dependencies |
 
 ## Documentation
 

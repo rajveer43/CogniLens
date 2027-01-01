@@ -12,6 +12,11 @@ Use this page to find the main Python classes and commands. [API details](api_de
   `get_final_norm`, `get_residual_stream(layer)`, `spec`
 - Computation: `forward`, `forward_with_cache`, `capture_activations`, `unembed`, `verify`
 
+`CogniVisionModel` is the adapter for vision-language models.
+
+- `CogniVisionModel.from_pretrained(name, ...)`, or `CogniVisionModel(hf_model, processor)`
+- `capture_vision(inputs, layers)`, `get_vision_layers`, `get_num_vision_layers`, `get_vision_hidden_size`
+
 ## Activations
 
 Use activation collection to save intermediate model values in batches.
@@ -26,6 +31,7 @@ Use activation collection to save intermediate model values in batches.
 - `LensSuite(model, lenses, configs)`: `fit`, `status`, `analyze`, `suite["j"]`
 - Every lens: `fit`, `read`, `directions`, `concept_direction`, `save`, `load`, `is_fitted`, `fitted_layers`, `fit_info`
 - `OracleLens`: also `decode`, `evaluate`, `phrase_directions`
+- `VLens`: reads vision encoder states, outside `LensSuite`; also `fit_reference`
 - `LabelledPrompt.from_concepts(tokenizer, prompt, concepts, group)` for J++
 - `TemplateVocabulary.from_jsonl(path)`, `TemplateVocabulary.starter()`
 
