@@ -2,7 +2,7 @@
 
 This project follows [semantic versioning](https://semver.org).
 
-## Unreleased
+## 0.2.0
 
 - V-Lens (Huang and Wang, 2026): reads concepts from a vision encoder's intermediate layers.
 - `CogniVisionModel` and the `transformers-vision` backend for vision-language models; `vision` extra.

@@ -40,7 +40,7 @@ No step proves the next. **Nothing CogniLens reports shows that a model is consc
 @software{rathod_cognilens,
   author  = {Rathod, Rajveer},
   title   = {CogniLens},
-  version = {0.1.0},
+  version = {0.2.0},
   url     = {https://github.com/rajveer43/CogniLens},
   license = {Apache-2.0}
 }
