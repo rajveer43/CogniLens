@@ -19,7 +19,7 @@
   <a href="https://cognilens.readthedocs.io/">Documentation</a>
 </p>
 
-CogniLens is an open-source Python framework for exploring how language models represent information as they process text. It offers six **lenses** that turn internal model values into readable tokens or phrases.
+CogniLens is an open-source Python framework for exploring how language and vision-language models represent information. It offers seven **lenses** that turn internal model values into readable tokens or phrases. Six read a language model as it processes text, and the seventh reads what a vision encoder makes of an image.
 
 You can compare readouts across layers and test whether changing an internal direction affects the model's answer. A readout alone does not show that the model uses the information.
 
@@ -84,8 +84,11 @@ See the [quickstart](docs/quickstart.md) and [tutorials](docs/tutorials.md) for 
 | J++ (`jpp`) | Readouts from weighted maps for groups of activations | Text and labelled prompts |
 | Template (`template`) | Phrases from a fixed vocabulary | Contexts for each phrase |
 | Oracle (`oracle`) | Free-form phrases | Text and two fine-tuned model copies |
+| V (`v`) | Token readouts from a vision encoder's layers | A vision-language model, and images with a question and answer |
 
 A Jacobian describes how changes in one set of values affect another. The [lens methods guide](docs/lens_methods.md) explains the assumptions, implementation checks and costs of each method.
+
+V-Lens reads the vision encoder, not the decoder, so it is used on its own rather than in a `LensSuite` or a comparative study, and it has no built-in intervention yet. Load the model with `CogniVisionModel`, as in [the V-Lens example](examples/v_lens_example.py).
 
 ## Test an effect
 
@@ -101,11 +104,11 @@ See [Comparative studies](docs/comparative_studies.md) for fitting checkpoints, 
 
 ## Models, hardware and limitations
 
-Tests cover small, randomly initialized versions of Qwen3, Llama, Mistral, Gemma 2, Gemma 3, Phi, Phi-3, GPT-NeoX and GPT-2. CogniLens locates components of other decoder-only models by structure. Use `model.verify()` to check the model's output mapping.
+Tests cover small, randomly initialized versions of Qwen3, Llama, Mistral, Gemma 2, Gemma 3, Phi, Phi-3, GPT-NeoX and GPT-2. CogniLens locates components of other decoder-only models by structure. Use `model.verify()` to check the model's output mapping. For vision-language models, tests cover small, randomly initialized versions of Qwen3-VL, LLaVA, SmolVLM and Gemma 3.
 
 CogniLens can run on CUDA, Apple Silicon or CPU. Jacobian fitting can use substantial memory and compute. The Oracle Lens holds two additional full-precision model copies.
 
-Development runs used SmolLM2-135M. Larger models, CUDA, Unsloth and bitsandbytes loading have not been tested in those runs. The Oracle Lens has not been trained to a useful level here. R and J++ do not support mixture-of-experts blocks.
+Development runs used SmolLM2-135M, and V-Lens was run on SmolVLM-256M, where its readouts were weak. The V-Lens paper's results have not been reproduced. Larger models, CUDA, Unsloth and bitsandbytes loading have not been tested in those runs. The Oracle Lens has not been trained to a useful level here. R and J++ do not support mixture-of-experts blocks.
 
 See [Model support](docs/model_support.md) and [Scientific limitations](docs/scientific_limitations.md) before choosing a setup or interpreting results.
 
@@ -136,6 +139,7 @@ Use [CITATION.cff](CITATION.cff) to cite CogniLens. Also cite the methods you us
 - J, Template and Oracle lenses — Gurnee et al., *Verbalizable Representations Form a Global Workspace in Language Models*, 2026.
 - J++ Lens — Ayonrinde and Lindsey, *J++ Lens: Jacobian Filtering Enables More Faithful Workspace Lenses*, 2026.
 - R-Lens — Blank and Bhatia, 2026, using RelP (arXiv:2508.21258).
+- V-Lens — Huang and Wang, *Probing the "Conscious" Mind: Selective Access and Global Workspace in Vision-Language Models*, 2026 (arXiv:2611.26590).
 
 ## Contribute
 

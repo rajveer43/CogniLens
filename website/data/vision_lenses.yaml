@@ -1,0 +1,6 @@
+- name: V-Lens
+  anchor: v-lens
+  reads: Words from a vision encoder's layers, before the image meets the text.
+  needs: A vision-language model, and example images with a question and answer.
+  status: Written from the paper, without official code. The estimator matches finite differences, but readouts on a very small model are weak.
+  detail: Averages how the decoder's text positions respond to a change in the image patches, then reads the result through the output layer.

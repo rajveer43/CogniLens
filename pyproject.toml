@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "cognilens"
 dynamic = ["version"]
-description = "CogniLens is an open-source, model-agnostic Python framework for studying the internal representations, information flow, and computational mechanisms of AI models through six complementary interpretability lenses."
+description = "CogniLens is an open-source, model-agnostic Python framework for studying the internal representations, information flow, and computational mechanisms of AI models through seven complementary interpretability lenses."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"

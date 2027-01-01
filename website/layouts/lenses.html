@@ -1,4 +1,4 @@
 {{ define "main" }}<div class="prose"><h1>{{ .Title }}</h1>{{ .Content }}</div>
-{{ range hugo.Data.lenses }}<section class="entry"><h2>{{ .name }}</h2><div><p>{{ .detail }}</p>
+{{ range hugo.Data.lenses | append hugo.Data.vision_lenses }}<section class="entry"><h2>{{ .name }}</h2><div><p>{{ .detail }}</p>
 <dl><dt>Reads</dt><dd>{{ .reads }}</dd><dt>Needs</dt><dd>{{ .needs }}</dd><dt>Status</dt><dd>{{ .status }}</dd></dl>
 <p><a href="{{ site.Params.docs }}lens_methods/#{{ .anchor }}">{{ .name }} maths and assumptions</a></p></div></section>{{ end }}{{ end }}

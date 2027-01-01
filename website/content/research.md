@@ -11,6 +11,7 @@ CogniLens implements published methods. If you use a lens, cite the work behind 
 | J, Template and Oracle | Gurnee et al., [*Verbalizable Representations Form a Global Workspace in Language Models*](https://transformer-circuits.pub/2026/workspace/index.html), 2026 |
 | J++ | Ayonrinde and Lindsey, *J++ Lens: Jacobian Filtering Enables More Faithful Workspace Lenses*, 2026 |
 | R | Blank and Bhatia, 2026, using RelP ([arXiv:2508.21258](https://arxiv.org/abs/2508.21258)) |
+| V | Huang and Wang, *Probing the "Conscious" Mind: Selective Access and Global Workspace in Vision-Language Models*, 2026 ([arXiv:2611.26590](https://arxiv.org/abs/2611.26590)) |
 
 The J-Lens estimator follows [anthropics/jacobian-lens](https://github.com/anthropics/jacobian-lens), and the J++ procedure follows [safety-research/jpp_lens](https://github.com/safety-research/jpp_lens). Both are licensed under Apache-2.0.
 
@@ -28,7 +29,8 @@ No step proves the next. **Nothing CogniLens reports shows that a model is consc
 
 ## What has not been tested
 
-- Development runs used one small pretrained model, SmolLM2-135M. Larger models such as Qwen3-4B, CUDA, Unsloth and 4-bit loading are untested.
+- Development runs used one small language model, SmolLM2-135M. Larger models such as Qwen3-4B, CUDA, Unsloth and 4-bit loading are untested.
+- V-Lens was run on one small vision-language model, SmolVLM-256M, where its readouts were weak. The paper's results have not been reproduced.
 - The Oracle Lens has not been trained to a useful level. It warns when it does no better than a shuffled control.
 - The R and J++ lenses do not support mixture-of-experts models.
 

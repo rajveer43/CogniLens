@@ -6,7 +6,7 @@ enableRobotsTXT = true
 
 [params]
   tagline = "Exploring the Hidden Mechanics of Intelligence."
-  description = "An open-source Python framework that reads what language models represent through six interpretability lenses, and tests whether it matters."
+  description = "An open-source Python framework that reads what language and vision-language models represent through seven interpretability lenses, and tests whether it matters."
   author = "Rajveer Rathod"
   version = "0.1.0"
   repo = "https://github.com/rajveer43/CogniLens"

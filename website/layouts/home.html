@@ -3,7 +3,7 @@
 <div>
 <p class="eyebrow">Open-source interpretability · v{{ site.Params.version }}</p>
 <h1>Explore the mechanics of language models.</h1>
-<p class="lead">Read internal representations through six complementary lenses. Test how changes to those representations affect a model’s answers.</p>
+<p class="lead">Read a language model’s internal representations through six complementary lenses, and a vision encoder’s through a seventh. Test how changes to a language model’s representations affect its answers.</p>
 <div class="copy"><code id="install">{{ site.Params.install }}</code><button type="button" data-copy="install">Copy</button></div>
 <p class="links"><a class="button" href="{{ site.Params.docs }}quickstart/">Read the quickstart</a> <a href="{{ site.Params.repo }}">View the source</a></p>
 </div>
@@ -23,6 +23,9 @@
 <h2>Six lenses, one activation</h2>
 <p class="intro">Every method makes its own assumptions, and they can disagree. CogniLens runs them on the same data behind one interface.</p>
 <dl class="lenses">{{ range hugo.Data.lenses }}<div><dt>{{ .name }}</dt><dd>{{ .reads }}</dd></div>{{ end }}</dl>
+<h3>One more, for what a model sees</h3>
+<p class="intro">V-Lens reads a vision encoder instead of the decoder, so it runs on its own.</p>
+<dl class="lenses">{{ range hugo.Data.vision_lenses }}<div><dt>{{ .name }}</dt><dd>{{ .reads }}</dd></div>{{ end }}</dl>
 <p><a href="{{ "lenses/" | relURL }}">Compare what each lens needs and how it was checked</a></p>
 </section>
 
@@ -52,7 +55,7 @@ print(result.layers[24]["logit"].labels[0][0])` }}{{ transform.Highlight $code "
 <section>
 <p class="eyebrow">Research notes</p>
 <h2>Before you rely on it</h2>
-<p class="intro">CogniLens {{ site.Params.version }} is an early release. It has been run on one small pretrained model. Larger models, CUDA, Unsloth and 4-bit loading are untested, and the Oracle Lens is not yet useful.</p>
+<p class="intro">CogniLens {{ site.Params.version }} is an early release. It has been run on small pretrained models. Larger models, CUDA, Unsloth and 4-bit loading are untested, the Oracle Lens is not yet useful and V-Lens readouts are weak.</p>
 <p><a href="{{ "research/" | relURL }}">Read the limitations and the research behind it</a></p>
 </section>
 {{ end }}
